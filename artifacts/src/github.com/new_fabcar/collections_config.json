@@ -1,0 +1,19 @@
+[
+    {
+      "name": "VehicleCertificateCollection",
+      "policy": "OR('Trafik.member', 'user_1.member', 'user_2.member')",
+      "requiredPeerCount": 1,
+      "maxPeerCount": 3,
+      "blockToLive": 0,
+      "memberOnlyRead": true
+    },
+    {
+      "name": "InsurancePolicyCollection",
+      "policy": "OR('Sigorta.member', 'user_1.member', 'user_2.member')",
+      "requiredPeerCount": 1,
+      "maxPeerCount": 3,
+      "blockToLive": 0,
+      "memberOnlyRead": true
+    }
+  ]
+  

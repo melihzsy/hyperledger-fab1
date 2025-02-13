@@ -1,0 +1,1457 @@
+{
+	"data": {
+		"data": [
+			{
+				"payload": {
+					"data": {
+						"config": {
+							"channel_group": {
+								"groups": {
+									"Application": {
+										"groups": {
+											"Org1MSP": {
+												"groups": {},
+												"mod_policy": "Admins",
+												"policies": {
+													"Admins": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org1MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Endorsement": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org1MSP",
+																			"role": "PEER"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Readers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org1MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org1MSP",
+																			"role": "PEER"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org1MSP",
+																			"role": "CLIENT"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			},
+																			{
+																				"signed_by": 1
+																			},
+																			{
+																				"signed_by": 2
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Writers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org1MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org1MSP",
+																			"role": "CLIENT"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			},
+																			{
+																				"signed_by": 1
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													}
+												},
+												"values": {
+													"AnchorPeers": {
+														"mod_policy": "Admins",
+														"value": {
+															"anchor_peers": [
+																{
+																	"host": "peer0.org1.sigorta.com",
+																	"port": 7051
+																}
+															]
+														},
+														"version": "0"
+													},
+													"MSP": {
+														"mod_policy": "Admins",
+														"value": {
+															"config": {
+																"admins": [],
+																"crypto_config": {
+																	"identity_identifier_hash_function": "SHA256",
+																	"signature_hash_family": "SHA2"
+																},
+																"fabric_node_ous": {
+																	"admin_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNVakNDQWZpZ0F3SUJBZ0lSQU5NWWNkQThFeFN5T2RweW84VzBZUGd3Q2dZSUtvWkl6ajBFQXdJd2N6RUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhHVEFYQmdOVkJBb1RFRzl5WnpFdWMybG5iM0owWVM1amIyMHhIREFhQmdOVkJBTVRFMk5oCkxtOXlaekV1YzJsbmIzSjBZUzVqYjIwd0hoY05NalV3TVRJeE1qQXhOVEF3V2hjTk16VXdNVEU1TWpBeE5UQXcKV2pCek1Rc3dDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTgpVMkZ1SUVaeVlXNWphWE5qYnpFWk1CY0dBMVVFQ2hNUWIzSm5NUzV6YVdkdmNuUmhMbU52YlRFY01Cb0dBMVVFCkF4TVRZMkV1YjNKbk1TNXphV2R2Y25SaExtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUEKQkxuemRqeE9BZnhrKzBtdVBtNGRsT2lsY0IyS2NmVmtlTmdZRitBQzMvSUxmOWk3R085MlFrc0dZMHFXQ0hXZQpqYVR3TU1lMTFhZlpLZGdPRmRncHNWQ2piVEJyTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVCkJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWcKTDhrRHJHcnUyYXF2QWM4bk1OemNYUzFMbVZKQjVtdzZCZVgvd202d2FaVXdDZ1lJS29aSXpqMEVBd0lEU0FBdwpSUUlnSFNWL3FYTEdNL1dybEhtT3JDV2RmUlN1V2o2eTArcnVXU2gvNlhialg0a0NJUUNydUZvTUJ3STBXVEdaClE4cFFhaUw2NWIwSWJNQW9qcE5HWjNFbjY4YjV6dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+																		"organizational_unit_identifier": "admin"
+																	},
+																	"client_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNVakNDQWZpZ0F3SUJBZ0lSQU5NWWNkQThFeFN5T2RweW84VzBZUGd3Q2dZSUtvWkl6ajBFQXdJd2N6RUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhHVEFYQmdOVkJBb1RFRzl5WnpFdWMybG5iM0owWVM1amIyMHhIREFhQmdOVkJBTVRFMk5oCkxtOXlaekV1YzJsbmIzSjBZUzVqYjIwd0hoY05NalV3TVRJeE1qQXhOVEF3V2hjTk16VXdNVEU1TWpBeE5UQXcKV2pCek1Rc3dDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTgpVMkZ1SUVaeVlXNWphWE5qYnpFWk1CY0dBMVVFQ2hNUWIzSm5NUzV6YVdkdmNuUmhMbU52YlRFY01Cb0dBMVVFCkF4TVRZMkV1YjNKbk1TNXphV2R2Y25SaExtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUEKQkxuemRqeE9BZnhrKzBtdVBtNGRsT2lsY0IyS2NmVmtlTmdZRitBQzMvSUxmOWk3R085MlFrc0dZMHFXQ0hXZQpqYVR3TU1lMTFhZlpLZGdPRmRncHNWQ2piVEJyTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVCkJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWcKTDhrRHJHcnUyYXF2QWM4bk1OemNYUzFMbVZKQjVtdzZCZVgvd202d2FaVXdDZ1lJS29aSXpqMEVBd0lEU0FBdwpSUUlnSFNWL3FYTEdNL1dybEhtT3JDV2RmUlN1V2o2eTArcnVXU2gvNlhialg0a0NJUUNydUZvTUJ3STBXVEdaClE4cFFhaUw2NWIwSWJNQW9qcE5HWjNFbjY4YjV6dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+																		"organizational_unit_identifier": "client"
+																	},
+																	"enable": true,
+																	"orderer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNVakNDQWZpZ0F3SUJBZ0lSQU5NWWNkQThFeFN5T2RweW84VzBZUGd3Q2dZSUtvWkl6ajBFQXdJd2N6RUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhHVEFYQmdOVkJBb1RFRzl5WnpFdWMybG5iM0owWVM1amIyMHhIREFhQmdOVkJBTVRFMk5oCkxtOXlaekV1YzJsbmIzSjBZUzVqYjIwd0hoY05NalV3TVRJeE1qQXhOVEF3V2hjTk16VXdNVEU1TWpBeE5UQXcKV2pCek1Rc3dDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTgpVMkZ1SUVaeVlXNWphWE5qYnpFWk1CY0dBMVVFQ2hNUWIzSm5NUzV6YVdkdmNuUmhMbU52YlRFY01Cb0dBMVVFCkF4TVRZMkV1YjNKbk1TNXphV2R2Y25SaExtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUEKQkxuemRqeE9BZnhrKzBtdVBtNGRsT2lsY0IyS2NmVmtlTmdZRitBQzMvSUxmOWk3R085MlFrc0dZMHFXQ0hXZQpqYVR3TU1lMTFhZlpLZGdPRmRncHNWQ2piVEJyTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVCkJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWcKTDhrRHJHcnUyYXF2QWM4bk1OemNYUzFMbVZKQjVtdzZCZVgvd202d2FaVXdDZ1lJS29aSXpqMEVBd0lEU0FBdwpSUUlnSFNWL3FYTEdNL1dybEhtT3JDV2RmUlN1V2o2eTArcnVXU2gvNlhialg0a0NJUUNydUZvTUJ3STBXVEdaClE4cFFhaUw2NWIwSWJNQW9qcE5HWjNFbjY4YjV6dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+																		"organizational_unit_identifier": "orderer"
+																	},
+																	"peer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNVakNDQWZpZ0F3SUJBZ0lSQU5NWWNkQThFeFN5T2RweW84VzBZUGd3Q2dZSUtvWkl6ajBFQXdJd2N6RUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhHVEFYQmdOVkJBb1RFRzl5WnpFdWMybG5iM0owWVM1amIyMHhIREFhQmdOVkJBTVRFMk5oCkxtOXlaekV1YzJsbmIzSjBZUzVqYjIwd0hoY05NalV3TVRJeE1qQXhOVEF3V2hjTk16VXdNVEU1TWpBeE5UQXcKV2pCek1Rc3dDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTgpVMkZ1SUVaeVlXNWphWE5qYnpFWk1CY0dBMVVFQ2hNUWIzSm5NUzV6YVdkdmNuUmhMbU52YlRFY01Cb0dBMVVFCkF4TVRZMkV1YjNKbk1TNXphV2R2Y25SaExtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUEKQkxuemRqeE9BZnhrKzBtdVBtNGRsT2lsY0IyS2NmVmtlTmdZRitBQzMvSUxmOWk3R085MlFrc0dZMHFXQ0hXZQpqYVR3TU1lMTFhZlpLZGdPRmRncHNWQ2piVEJyTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVCkJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWcKTDhrRHJHcnUyYXF2QWM4bk1OemNYUzFMbVZKQjVtdzZCZVgvd202d2FaVXdDZ1lJS29aSXpqMEVBd0lEU0FBdwpSUUlnSFNWL3FYTEdNL1dybEhtT3JDV2RmUlN1V2o2eTArcnVXU2gvNlhialg0a0NJUUNydUZvTUJ3STBXVEdaClE4cFFhaUw2NWIwSWJNQW9qcE5HWjNFbjY4YjV6dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+																		"organizational_unit_identifier": "peer"
+																	}
+																},
+																"intermediate_certs": [],
+																"name": "Org1MSP",
+																"organizational_unit_identifiers": [],
+																"revocation_list": [],
+																"root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNVakNDQWZpZ0F3SUJBZ0lSQU5NWWNkQThFeFN5T2RweW84VzBZUGd3Q2dZSUtvWkl6ajBFQXdJd2N6RUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhHVEFYQmdOVkJBb1RFRzl5WnpFdWMybG5iM0owWVM1amIyMHhIREFhQmdOVkJBTVRFMk5oCkxtOXlaekV1YzJsbmIzSjBZUzVqYjIwd0hoY05NalV3TVRJeE1qQXhOVEF3V2hjTk16VXdNVEU1TWpBeE5UQXcKV2pCek1Rc3dDUVlEVlFRR0V3SlZVekVUTUJFR0ExVUVDQk1LUTJGc2FXWnZjbTVwWVRFV01CUUdBMVVFQnhNTgpVMkZ1SUVaeVlXNWphWE5qYnpFWk1CY0dBMVVFQ2hNUWIzSm5NUzV6YVdkdmNuUmhMbU52YlRFY01Cb0dBMVVFCkF4TVRZMkV1YjNKbk1TNXphV2R2Y25SaExtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUEKQkxuemRqeE9BZnhrKzBtdVBtNGRsT2lsY0IyS2NmVmtlTmdZRitBQzMvSUxmOWk3R085MlFrc0dZMHFXQ0hXZQpqYVR3TU1lMTFhZlpLZGdPRmRncHNWQ2piVEJyTUE0R0ExVWREd0VCL3dRRUF3SUJwakFkQmdOVkhTVUVGakFVCkJnZ3JCZ0VGQlFjREFnWUlLd1lCQlFVSEF3RXdEd1lEVlIwVEFRSC9CQVV3QXdFQi96QXBCZ05WSFE0RUlnUWcKTDhrRHJHcnUyYXF2QWM4bk1OemNYUzFMbVZKQjVtdzZCZVgvd202d2FaVXdDZ1lJS29aSXpqMEVBd0lEU0FBdwpSUUlnSFNWL3FYTEdNL1dybEhtT3JDV2RmUlN1V2o2eTArcnVXU2gvNlhialg0a0NJUUNydUZvTUJ3STBXVEdaClE4cFFhaUw2NWIwSWJNQW9qcE5HWjNFbjY4YjV6dz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+																],
+																"signing_identity": null,
+																"tls_intermediate_certs": [],
+																"tls_root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNXRENDQWYyZ0F3SUJBZ0lRUFRQMTcwZE5jVkRERElrb3RaQ0tWREFLQmdncWhrak9QUVFEQWpCMk1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVpNQmNHQTFVRUNoTVFiM0puTVM1emFXZHZjblJoTG1OdmJURWZNQjBHQTFVRUF4TVdkR3h6ClkyRXViM0puTVM1emFXZHZjblJoTG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTEKTURCYU1IWXhDekFKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSApFdzFUWVc0Z1JuSmhibU5wYzJOdk1Sa3dGd1lEVlFRS0V4QnZjbWN4TG5OcFoyOXlkR0V1WTI5dE1SOHdIUVlEClZRUURFeFowYkhOallTNXZjbWN4TG5OcFoyOXlkR0V1WTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMEQKQVFjRFFnQUVnQ1FndE13YzdzR2hldFZwRlVUUnZmT0hubllxUDhCdk0yaEdnbWk4Uk5NR0tobGh3NzdGajdXYgpLWXFyTnBmSHo1Vm5xektlWmxpK2sybGZHNkFneDZOdE1Hc3dEZ1lEVlIwUEFRSC9CQVFEQWdHbU1CMEdBMVVkCkpRUVdNQlFHQ0NzR0FRVUZCd01DQmdnckJnRUZCUWNEQVRBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUNrR0ExVWQKRGdRaUJDREZxWHY4RHg3alpGcy9lQVY5SnhxWHBFY0FlZWRPRUY4aDdYSTV0UTNhaXpBS0JnZ3Foa2pPUFFRRApBZ05KQURCR0FpRUExQ05oUldPd1VJbk13TE8xMGFVNU9WL1ZVSk9hTU5qNmlSdGh4NVlYbFdJQ0lRQ1d4YURkCjNlcEpFOHlWeEU2NlJsMzUxanlxTE0zYUFGVFBKaEJ1NFh3WGxBPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+																]
+															},
+															"type": 0
+														},
+														"version": "0"
+													}
+												},
+												"version": "1"
+											},
+											"Org2MSP": {
+												"groups": {},
+												"mod_policy": "Admins",
+												"policies": {
+													"Admins": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org2MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Endorsement": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org2MSP",
+																			"role": "PEER"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Readers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org2MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org2MSP",
+																			"role": "PEER"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org2MSP",
+																			"role": "CLIENT"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			},
+																			{
+																				"signed_by": 1
+																			},
+																			{
+																				"signed_by": 2
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Writers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org2MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org2MSP",
+																			"role": "CLIENT"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			},
+																			{
+																				"signed_by": 1
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													}
+												},
+												"values": {
+													"AnchorPeers": {
+														"mod_policy": "Admins",
+														"value": {
+															"anchor_peers": [
+																{
+																	"host": "peer0.org2.trafik.com",
+																	"port": 9051
+																}
+															]
+														},
+														"version": "0"
+													},
+													"MSP": {
+														"mod_policy": "Admins",
+														"value": {
+															"config": {
+																"admins": [],
+																"crypto_config": {
+																	"identity_identifier_hash_function": "SHA256",
+																	"signature_hash_family": "SHA2"
+																},
+																"fabric_node_ous": {
+																	"admin_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNUVENDQWZPZ0F3SUJBZ0lRWWI1WFBwMkFra3ozam14R0dJSTl4ekFLQmdncWhrak9QUVFEQWpCeE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVlNQllHQTFVRUNoTVBiM0puTWk1MGNtRm1hV3N1WTI5dE1Sc3dHUVlEVlFRREV4SmpZUzV2CmNtY3lMblJ5WVdacGF5NWpiMjB3SGhjTk1qVXdNVEl4TWpBeE5UQXdXaGNOTXpVd01URTVNakF4TlRBd1dqQngKTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRR0ExVUVCeE1OVTJGdQpJRVp5WVc1amFYTmpiekVZTUJZR0ExVUVDaE1QYjNKbk1pNTBjbUZtYVdzdVkyOXRNUnN3R1FZRFZRUURFeEpqCllTNXZjbWN5TG5SeVlXWnBheTVqYjIwd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFUeGZ3bHYKT2NvVHpWenkxVEQ5a2t3dDN5Yk5oNWZYaTRrU0cxT1FHYStTRWZwT2pCNTdkY0xjM2N5cG13bTVZMWdyUy9YaQphcDBrNkdoUk1oUVJsMDRubzIwd2F6QU9CZ05WSFE4QkFmOEVCQU1DQWFZd0hRWURWUjBsQkJZd0ZBWUlLd1lCCkJRVUhBd0lHQ0NzR0FRVUZCd01CTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3S1FZRFZSME9CQ0lFSUF0VGtSSTkKYWZTSzFzdTNaNUMwVnpoc1RXdXUwQTViSWp6MTNJWEdMeDRsTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSUg5Swpoc1luazd0WTVGa1I5QldqQWhHSzBkQ21GcklGaUdOd0NqSlg4MmlSQWlFQXFlR0FyL2RtMXVhK1dOeWVOQWRMClc5MFRIUEwxVVBTZE1BTUJWWHB2emRRPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+																		"organizational_unit_identifier": "admin"
+																	},
+																	"client_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNUVENDQWZPZ0F3SUJBZ0lRWWI1WFBwMkFra3ozam14R0dJSTl4ekFLQmdncWhrak9QUVFEQWpCeE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVlNQllHQTFVRUNoTVBiM0puTWk1MGNtRm1hV3N1WTI5dE1Sc3dHUVlEVlFRREV4SmpZUzV2CmNtY3lMblJ5WVdacGF5NWpiMjB3SGhjTk1qVXdNVEl4TWpBeE5UQXdXaGNOTXpVd01URTVNakF4TlRBd1dqQngKTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRR0ExVUVCeE1OVTJGdQpJRVp5WVc1amFYTmpiekVZTUJZR0ExVUVDaE1QYjNKbk1pNTBjbUZtYVdzdVkyOXRNUnN3R1FZRFZRUURFeEpqCllTNXZjbWN5TG5SeVlXWnBheTVqYjIwd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFUeGZ3bHYKT2NvVHpWenkxVEQ5a2t3dDN5Yk5oNWZYaTRrU0cxT1FHYStTRWZwT2pCNTdkY0xjM2N5cG13bTVZMWdyUy9YaQphcDBrNkdoUk1oUVJsMDRubzIwd2F6QU9CZ05WSFE4QkFmOEVCQU1DQWFZd0hRWURWUjBsQkJZd0ZBWUlLd1lCCkJRVUhBd0lHQ0NzR0FRVUZCd01CTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3S1FZRFZSME9CQ0lFSUF0VGtSSTkKYWZTSzFzdTNaNUMwVnpoc1RXdXUwQTViSWp6MTNJWEdMeDRsTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSUg5Swpoc1luazd0WTVGa1I5QldqQWhHSzBkQ21GcklGaUdOd0NqSlg4MmlSQWlFQXFlR0FyL2RtMXVhK1dOeWVOQWRMClc5MFRIUEwxVVBTZE1BTUJWWHB2emRRPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+																		"organizational_unit_identifier": "client"
+																	},
+																	"enable": true,
+																	"orderer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNUVENDQWZPZ0F3SUJBZ0lRWWI1WFBwMkFra3ozam14R0dJSTl4ekFLQmdncWhrak9QUVFEQWpCeE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVlNQllHQTFVRUNoTVBiM0puTWk1MGNtRm1hV3N1WTI5dE1Sc3dHUVlEVlFRREV4SmpZUzV2CmNtY3lMblJ5WVdacGF5NWpiMjB3SGhjTk1qVXdNVEl4TWpBeE5UQXdXaGNOTXpVd01URTVNakF4TlRBd1dqQngKTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRR0ExVUVCeE1OVTJGdQpJRVp5WVc1amFYTmpiekVZTUJZR0ExVUVDaE1QYjNKbk1pNTBjbUZtYVdzdVkyOXRNUnN3R1FZRFZRUURFeEpqCllTNXZjbWN5TG5SeVlXWnBheTVqYjIwd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFUeGZ3bHYKT2NvVHpWenkxVEQ5a2t3dDN5Yk5oNWZYaTRrU0cxT1FHYStTRWZwT2pCNTdkY0xjM2N5cG13bTVZMWdyUy9YaQphcDBrNkdoUk1oUVJsMDRubzIwd2F6QU9CZ05WSFE4QkFmOEVCQU1DQWFZd0hRWURWUjBsQkJZd0ZBWUlLd1lCCkJRVUhBd0lHQ0NzR0FRVUZCd01CTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3S1FZRFZSME9CQ0lFSUF0VGtSSTkKYWZTSzFzdTNaNUMwVnpoc1RXdXUwQTViSWp6MTNJWEdMeDRsTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSUg5Swpoc1luazd0WTVGa1I5QldqQWhHSzBkQ21GcklGaUdOd0NqSlg4MmlSQWlFQXFlR0FyL2RtMXVhK1dOeWVOQWRMClc5MFRIUEwxVVBTZE1BTUJWWHB2emRRPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+																		"organizational_unit_identifier": "orderer"
+																	},
+																	"peer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNUVENDQWZPZ0F3SUJBZ0lRWWI1WFBwMkFra3ozam14R0dJSTl4ekFLQmdncWhrak9QUVFEQWpCeE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVlNQllHQTFVRUNoTVBiM0puTWk1MGNtRm1hV3N1WTI5dE1Sc3dHUVlEVlFRREV4SmpZUzV2CmNtY3lMblJ5WVdacGF5NWpiMjB3SGhjTk1qVXdNVEl4TWpBeE5UQXdXaGNOTXpVd01URTVNakF4TlRBd1dqQngKTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRR0ExVUVCeE1OVTJGdQpJRVp5WVc1amFYTmpiekVZTUJZR0ExVUVDaE1QYjNKbk1pNTBjbUZtYVdzdVkyOXRNUnN3R1FZRFZRUURFeEpqCllTNXZjbWN5TG5SeVlXWnBheTVqYjIwd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFUeGZ3bHYKT2NvVHpWenkxVEQ5a2t3dDN5Yk5oNWZYaTRrU0cxT1FHYStTRWZwT2pCNTdkY0xjM2N5cG13bTVZMWdyUy9YaQphcDBrNkdoUk1oUVJsMDRubzIwd2F6QU9CZ05WSFE4QkFmOEVCQU1DQWFZd0hRWURWUjBsQkJZd0ZBWUlLd1lCCkJRVUhBd0lHQ0NzR0FRVUZCd01CTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3S1FZRFZSME9CQ0lFSUF0VGtSSTkKYWZTSzFzdTNaNUMwVnpoc1RXdXUwQTViSWp6MTNJWEdMeDRsTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSUg5Swpoc1luazd0WTVGa1I5QldqQWhHSzBkQ21GcklGaUdOd0NqSlg4MmlSQWlFQXFlR0FyL2RtMXVhK1dOeWVOQWRMClc5MFRIUEwxVVBTZE1BTUJWWHB2emRRPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+																		"organizational_unit_identifier": "peer"
+																	}
+																},
+																"intermediate_certs": [],
+																"name": "Org2MSP",
+																"organizational_unit_identifiers": [],
+																"revocation_list": [],
+																"root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNUVENDQWZPZ0F3SUJBZ0lRWWI1WFBwMkFra3ozam14R0dJSTl4ekFLQmdncWhrak9QUVFEQWpCeE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVlNQllHQTFVRUNoTVBiM0puTWk1MGNtRm1hV3N1WTI5dE1Sc3dHUVlEVlFRREV4SmpZUzV2CmNtY3lMblJ5WVdacGF5NWpiMjB3SGhjTk1qVXdNVEl4TWpBeE5UQXdXaGNOTXpVd01URTVNakF4TlRBd1dqQngKTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRR0ExVUVCeE1OVTJGdQpJRVp5WVc1amFYTmpiekVZTUJZR0ExVUVDaE1QYjNKbk1pNTBjbUZtYVdzdVkyOXRNUnN3R1FZRFZRUURFeEpqCllTNXZjbWN5TG5SeVlXWnBheTVqYjIwd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFUeGZ3bHYKT2NvVHpWenkxVEQ5a2t3dDN5Yk5oNWZYaTRrU0cxT1FHYStTRWZwT2pCNTdkY0xjM2N5cG13bTVZMWdyUy9YaQphcDBrNkdoUk1oUVJsMDRubzIwd2F6QU9CZ05WSFE4QkFmOEVCQU1DQWFZd0hRWURWUjBsQkJZd0ZBWUlLd1lCCkJRVUhBd0lHQ0NzR0FRVUZCd01CTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3S1FZRFZSME9CQ0lFSUF0VGtSSTkKYWZTSzFzdTNaNUMwVnpoc1RXdXUwQTViSWp6MTNJWEdMeDRsTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSUg5Swpoc1luazd0WTVGa1I5QldqQWhHSzBkQ21GcklGaUdOd0NqSlg4MmlSQWlFQXFlR0FyL2RtMXVhK1dOeWVOQWRMClc5MFRIUEwxVVBTZE1BTUJWWHB2emRRPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+																],
+																"signing_identity": null,
+																"tls_intermediate_certs": [],
+																"tls_root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNWRENDQWZxZ0F3SUJBZ0lSQU1KdndHbk5wRjlMZnhsSmhrcGJpVnd3Q2dZSUtvWkl6ajBFQXdJd2RERUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhHREFXQmdOVkJBb1REMjl5WnpJdWRISmhabWxyTG1OdmJURWVNQndHQTFVRUF4TVZkR3h6ClkyRXViM0puTWk1MGNtRm1hV3N1WTI5dE1CNFhEVEkxTURFeU1USXdNVFV3TUZvWERUTTFNREV4T1RJd01UVXcKTUZvd2RERUxNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVVCZ05WQkFjVApEVk5oYmlCR2NtRnVZMmx6WTI4eEdEQVdCZ05WQkFvVEQyOXlaekl1ZEhKaFptbHJMbU52YlRFZU1Cd0dBMVVFCkF4TVZkR3h6WTJFdWIzSm5NaTUwY21GbWFXc3VZMjl0TUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0QKUWdBRUM5bVU1QjZaU05BSWQ0OGRQWWRsOHEyUTNmUXdpMVVmajI1S0NIbFk2aEhvWFRhM09TNm8xdGROYWduUQowN3BhTDIzcTd6WEJBbDlqRWdKSHhJM2lXcU50TUdzd0RnWURWUjBQQVFIL0JBUURBZ0dtTUIwR0ExVWRKUVFXCk1CUUdDQ3NHQVFVRkJ3TUNCZ2dyQmdFRkJRY0RBVEFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQ2tHQTFVZERnUWkKQkNBMHlrcXljbGRiUXA4Q2tXM0s1UFZBRkhGdjhlV3dzK3R4a1VTSmRDeGZJVEFLQmdncWhrak9QUVFEQWdOSQpBREJGQWlFQW5xTW5VNWJKa3ZCYUl1Tk1uaWNpSzMxV0ZSSDhwb2l1aWdYU2FVWlRBVHdDSUcyZ3k0T2JKNENmCnBOTHdQOW5zWEs2VHh5dy94YWh0M0ZwaFh5dXVBa0JxCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+																]
+															},
+															"type": 0
+														},
+														"version": "0"
+													}
+												},
+												"version": "1"
+											},
+											"Org3MSP": {
+												"groups": {},
+												"mod_policy": "Admins",
+												"policies": {
+													"Admins": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org3MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Endorsement": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org3MSP",
+																			"role": "PEER"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Readers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org3MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org3MSP",
+																			"role": "PEER"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org3MSP",
+																			"role": "CLIENT"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			},
+																			{
+																				"signed_by": 1
+																			},
+																			{
+																				"signed_by": 2
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Writers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org3MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org3MSP",
+																			"role": "CLIENT"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			},
+																			{
+																				"signed_by": 1
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													}
+												},
+												"values": {
+													"AnchorPeers": {
+														"mod_policy": "Admins",
+														"value": {
+															"anchor_peers": [
+																{
+																	"host": "peer0.org3.user.com",
+																	"port": 11051
+																}
+															]
+														},
+														"version": "0"
+													},
+													"MSP": {
+														"mod_policy": "Admins",
+														"value": {
+															"config": {
+																"admins": [],
+																"crypto_config": {
+																	"identity_identifier_hash_function": "SHA256",
+																	"signature_hash_family": "SHA2"
+																},
+																"fabric_node_ous": {
+																	"admin_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSVENDQWV5Z0F3SUJBZ0lSQUx3dnlyNjZWdUV5VmhUenJJRkNiMzB3Q2dZSUtvWkl6ajBFQXdJd2JURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGakFVQmdOVkJBb1REVzl5WnpNdWRYTmxjaTVqYjIweEdUQVhCZ05WQkFNVEVHTmhMbTl5Clp6TXVkWE5sY2k1amIyMHdIaGNOTWpVd01USXhNakF4TlRBd1doY05NelV3TVRFNU1qQXhOVEF3V2pCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTXk1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk15NTFjMlZ5TG1OdmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJOY05JM2cvZUdDNXZzVTMKa0w3T2pXbzVIcll3RU9Yc29nazhBS2N0K2MwMnMzRVFNS2xFK2oxVE1KNkJtcGVKOEtPYzF0V2o5RXlNMVp6UAprVzFwSGo2amJUQnJNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJCkt3WUJCUVVIQXdFd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ3RhM3hTT2JkTityZ1l4bkIKb3lyZXpEa3JTRlZzOWwrazROVEg3T2VNZkRJd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ1JWcDJhN3lDc2hTMgplSHdEYVhYeHVDRFQ1MytWRlAzZSsxekZJL1BHNzZnQ0lEL2p0N0lhQmYvY3BzZ3RHbk10NGxWb2EzR1RKUlRkCnBMaFFwaEpTOW9rUQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+																		"organizational_unit_identifier": "admin"
+																	},
+																	"client_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSVENDQWV5Z0F3SUJBZ0lSQUx3dnlyNjZWdUV5VmhUenJJRkNiMzB3Q2dZSUtvWkl6ajBFQXdJd2JURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGakFVQmdOVkJBb1REVzl5WnpNdWRYTmxjaTVqYjIweEdUQVhCZ05WQkFNVEVHTmhMbTl5Clp6TXVkWE5sY2k1amIyMHdIaGNOTWpVd01USXhNakF4TlRBd1doY05NelV3TVRFNU1qQXhOVEF3V2pCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTXk1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk15NTFjMlZ5TG1OdmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJOY05JM2cvZUdDNXZzVTMKa0w3T2pXbzVIcll3RU9Yc29nazhBS2N0K2MwMnMzRVFNS2xFK2oxVE1KNkJtcGVKOEtPYzF0V2o5RXlNMVp6UAprVzFwSGo2amJUQnJNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJCkt3WUJCUVVIQXdFd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ3RhM3hTT2JkTityZ1l4bkIKb3lyZXpEa3JTRlZzOWwrazROVEg3T2VNZkRJd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ1JWcDJhN3lDc2hTMgplSHdEYVhYeHVDRFQ1MytWRlAzZSsxekZJL1BHNzZnQ0lEL2p0N0lhQmYvY3BzZ3RHbk10NGxWb2EzR1RKUlRkCnBMaFFwaEpTOW9rUQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+																		"organizational_unit_identifier": "client"
+																	},
+																	"enable": true,
+																	"orderer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSVENDQWV5Z0F3SUJBZ0lSQUx3dnlyNjZWdUV5VmhUenJJRkNiMzB3Q2dZSUtvWkl6ajBFQXdJd2JURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGakFVQmdOVkJBb1REVzl5WnpNdWRYTmxjaTVqYjIweEdUQVhCZ05WQkFNVEVHTmhMbTl5Clp6TXVkWE5sY2k1amIyMHdIaGNOTWpVd01USXhNakF4TlRBd1doY05NelV3TVRFNU1qQXhOVEF3V2pCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTXk1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk15NTFjMlZ5TG1OdmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJOY05JM2cvZUdDNXZzVTMKa0w3T2pXbzVIcll3RU9Yc29nazhBS2N0K2MwMnMzRVFNS2xFK2oxVE1KNkJtcGVKOEtPYzF0V2o5RXlNMVp6UAprVzFwSGo2amJUQnJNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJCkt3WUJCUVVIQXdFd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ3RhM3hTT2JkTityZ1l4bkIKb3lyZXpEa3JTRlZzOWwrazROVEg3T2VNZkRJd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ1JWcDJhN3lDc2hTMgplSHdEYVhYeHVDRFQ1MytWRlAzZSsxekZJL1BHNzZnQ0lEL2p0N0lhQmYvY3BzZ3RHbk10NGxWb2EzR1RKUlRkCnBMaFFwaEpTOW9rUQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+																		"organizational_unit_identifier": "orderer"
+																	},
+																	"peer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSVENDQWV5Z0F3SUJBZ0lSQUx3dnlyNjZWdUV5VmhUenJJRkNiMzB3Q2dZSUtvWkl6ajBFQXdJd2JURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGakFVQmdOVkJBb1REVzl5WnpNdWRYTmxjaTVqYjIweEdUQVhCZ05WQkFNVEVHTmhMbTl5Clp6TXVkWE5sY2k1amIyMHdIaGNOTWpVd01USXhNakF4TlRBd1doY05NelV3TVRFNU1qQXhOVEF3V2pCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTXk1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk15NTFjMlZ5TG1OdmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJOY05JM2cvZUdDNXZzVTMKa0w3T2pXbzVIcll3RU9Yc29nazhBS2N0K2MwMnMzRVFNS2xFK2oxVE1KNkJtcGVKOEtPYzF0V2o5RXlNMVp6UAprVzFwSGo2amJUQnJNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJCkt3WUJCUVVIQXdFd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ3RhM3hTT2JkTityZ1l4bkIKb3lyZXpEa3JTRlZzOWwrazROVEg3T2VNZkRJd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ1JWcDJhN3lDc2hTMgplSHdEYVhYeHVDRFQ1MytWRlAzZSsxekZJL1BHNzZnQ0lEL2p0N0lhQmYvY3BzZ3RHbk10NGxWb2EzR1RKUlRkCnBMaFFwaEpTOW9rUQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==",
+																		"organizational_unit_identifier": "peer"
+																	}
+																},
+																"intermediate_certs": [],
+																"name": "Org3MSP",
+																"organizational_unit_identifiers": [],
+																"revocation_list": [],
+																"root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSVENDQWV5Z0F3SUJBZ0lSQUx3dnlyNjZWdUV5VmhUenJJRkNiMzB3Q2dZSUtvWkl6ajBFQXdJd2JURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGakFVQmdOVkJBb1REVzl5WnpNdWRYTmxjaTVqYjIweEdUQVhCZ05WQkFNVEVHTmhMbTl5Clp6TXVkWE5sY2k1amIyMHdIaGNOTWpVd01USXhNakF4TlRBd1doY05NelV3TVRFNU1qQXhOVEF3V2pCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTXk1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk15NTFjMlZ5TG1OdmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJOY05JM2cvZUdDNXZzVTMKa0w3T2pXbzVIcll3RU9Yc29nazhBS2N0K2MwMnMzRVFNS2xFK2oxVE1KNkJtcGVKOEtPYzF0V2o5RXlNMVp6UAprVzFwSGo2amJUQnJNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJCkt3WUJCUVVIQXdFd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ3RhM3hTT2JkTityZ1l4bkIKb3lyZXpEa3JTRlZzOWwrazROVEg3T2VNZkRJd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ1JWcDJhN3lDc2hTMgplSHdEYVhYeHVDRFQ1MytWRlAzZSsxekZJL1BHNzZnQ0lEL2p0N0lhQmYvY3BzZ3RHbk10NGxWb2EzR1RKUlRkCnBMaFFwaEpTOW9rUQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+																],
+																"signing_identity": null,
+																"tls_intermediate_certs": [],
+																"tls_root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNURENDQWZHZ0F3SUJBZ0lRUmFycHI2TCtLYjl6bUZWWk8yeTh1VEFLQmdncWhrak9QUVFEQWpCd01Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTXk1MWMyVnlMbU52YlRFY01Cb0dBMVVFQXhNVGRHeHpZMkV1CmIzSm5NeTUxYzJWeUxtTnZiVEFlRncweU5UQXhNakV5TURFMU1EQmFGdzB6TlRBeE1Ua3lNREUxTURCYU1IQXgKQ3pBSkJnTlZCQVlUQWxWVE1STXdFUVlEVlFRSUV3cERZV3hwWm05eWJtbGhNUll3RkFZRFZRUUhFdzFUWVc0ZwpSbkpoYm1OcGMyTnZNUll3RkFZRFZRUUtFdzF2Y21jekxuVnpaWEl1WTI5dE1Sd3dHZ1lEVlFRREV4TjBiSE5qCllTNXZjbWN6TG5WelpYSXVZMjl0TUZrd0V3WUhLb1pJemowQ0FRWUlLb1pJemowREFRY0RRZ0FFcVAxR0dDOXQKdGxKemJNNFJxeE1TQlBUTnRBZmFUTE1tLzR1cDZLU3RUYlFBVnhnOWJPYUp4bndiVkd4WDBramt6dUpIaXk1UApQdUVEMFQrbGNzWkJ3YU50TUdzd0RnWURWUjBQQVFIL0JBUURBZ0dtTUIwR0ExVWRKUVFXTUJRR0NDc0dBUVVGCkJ3TUNCZ2dyQmdFRkJRY0RBVEFQQmdOVkhSTUJBZjhFQlRBREFRSC9NQ2tHQTFVZERnUWlCQ0IxVkRRdmRpOC8KRVh1UEwvK3RQeDV5M0E3c01XV2syZnhVaFFHQ0JyeExTREFLQmdncWhrak9QUVFEQWdOSkFEQkdBaUVBb2MrLwpyODVxd25wbCtWc3hDNXVaY1pEOEJIcjJoV1N3RVQzUnBIbDVsdWNDSVFDbnFpL2h2WmR0SHdDNWdocnh1UzYvCnB6cDVITTNGQ3dXTDhhaktPbUROZGc9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+																]
+															},
+															"type": 0
+														},
+														"version": "0"
+													}
+												},
+												"version": "1"
+											},
+											"Org4MSP": {
+												"groups": {},
+												"mod_policy": "Admins",
+												"policies": {
+													"Admins": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org4MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Endorsement": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org4MSP",
+																			"role": "PEER"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Readers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org4MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org4MSP",
+																			"role": "PEER"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org4MSP",
+																			"role": "CLIENT"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			},
+																			{
+																				"signed_by": 1
+																			},
+																			{
+																				"signed_by": 2
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Writers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "Org4MSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	},
+																	{
+																		"principal": {
+																			"msp_identifier": "Org4MSP",
+																			"role": "CLIENT"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			},
+																			{
+																				"signed_by": 1
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													}
+												},
+												"values": {
+													"AnchorPeers": {
+														"mod_policy": "Admins",
+														"value": {
+															"anchor_peers": [
+																{
+																	"host": "peer0.org4.user.com",
+																	"port": 13051
+																}
+															]
+														},
+														"version": "0"
+													},
+													"MSP": {
+														"mod_policy": "Admins",
+														"value": {
+															"config": {
+																"admins": [],
+																"crypto_config": {
+																	"identity_identifier_hash_function": "SHA256",
+																	"signature_hash_family": "SHA2"
+																},
+																"fabric_node_ous": {
+																	"admin_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSakNDQWV1Z0F3SUJBZ0lRTFNuS3BuTENXdVNEUHVmQmZGd0pGVEFLQmdncWhrak9QUVFEQWpCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTkM1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk5DNTFjMlZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUcweEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1SWXdGQVlEVlFRS0V3MXZjbWMwTG5WelpYSXVZMjl0TVJrd0Z3WURWUVFERXhCallTNXZjbWMwCkxuVnpaWEl1WTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRW1teGovNloxaTVldTJzeC8KTUVKSzdIcnVoeWdJS1YybHNselhYekhDNExUdFQ4dDF6NE9hdEZXT0lYNm1mTzZRUkFnOUlWQkRub1U1T1dVMQpma0lyU0tOdE1Hc3dEZ1lEVlIwUEFRSC9CQVFEQWdHbU1CMEdBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TUNCZ2dyCkJnRUZCUWNEQVRBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUNrR0ExVWREZ1FpQkNBS3pnTFdJTWtuRlpBTlJseVQKMXdJT3R2L1Zid0g5WmRKQXEvTFB2VkpiNVRBS0JnZ3Foa2pPUFFRREFnTkpBREJHQWlFQWs2UzhWeEpHSW9OLwpER0QyWDNCTENRWXJRUDdGMXBib0FpNXQwWldiWTFzQ0lRRHQzbWtPRGxvRDJKTmwyUyt5Rk1IaDNTODRlRWlJCmE5Ujg4dHRBMjIxU2JnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+																		"organizational_unit_identifier": "admin"
+																	},
+																	"client_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSakNDQWV1Z0F3SUJBZ0lRTFNuS3BuTENXdVNEUHVmQmZGd0pGVEFLQmdncWhrak9QUVFEQWpCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTkM1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk5DNTFjMlZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUcweEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1SWXdGQVlEVlFRS0V3MXZjbWMwTG5WelpYSXVZMjl0TVJrd0Z3WURWUVFERXhCallTNXZjbWMwCkxuVnpaWEl1WTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRW1teGovNloxaTVldTJzeC8KTUVKSzdIcnVoeWdJS1YybHNselhYekhDNExUdFQ4dDF6NE9hdEZXT0lYNm1mTzZRUkFnOUlWQkRub1U1T1dVMQpma0lyU0tOdE1Hc3dEZ1lEVlIwUEFRSC9CQVFEQWdHbU1CMEdBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TUNCZ2dyCkJnRUZCUWNEQVRBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUNrR0ExVWREZ1FpQkNBS3pnTFdJTWtuRlpBTlJseVQKMXdJT3R2L1Zid0g5WmRKQXEvTFB2VkpiNVRBS0JnZ3Foa2pPUFFRREFnTkpBREJHQWlFQWs2UzhWeEpHSW9OLwpER0QyWDNCTENRWXJRUDdGMXBib0FpNXQwWldiWTFzQ0lRRHQzbWtPRGxvRDJKTmwyUyt5Rk1IaDNTODRlRWlJCmE5Ujg4dHRBMjIxU2JnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+																		"organizational_unit_identifier": "client"
+																	},
+																	"enable": true,
+																	"orderer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSakNDQWV1Z0F3SUJBZ0lRTFNuS3BuTENXdVNEUHVmQmZGd0pGVEFLQmdncWhrak9QUVFEQWpCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTkM1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk5DNTFjMlZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUcweEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1SWXdGQVlEVlFRS0V3MXZjbWMwTG5WelpYSXVZMjl0TVJrd0Z3WURWUVFERXhCallTNXZjbWMwCkxuVnpaWEl1WTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRW1teGovNloxaTVldTJzeC8KTUVKSzdIcnVoeWdJS1YybHNselhYekhDNExUdFQ4dDF6NE9hdEZXT0lYNm1mTzZRUkFnOUlWQkRub1U1T1dVMQpma0lyU0tOdE1Hc3dEZ1lEVlIwUEFRSC9CQVFEQWdHbU1CMEdBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TUNCZ2dyCkJnRUZCUWNEQVRBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUNrR0ExVWREZ1FpQkNBS3pnTFdJTWtuRlpBTlJseVQKMXdJT3R2L1Zid0g5WmRKQXEvTFB2VkpiNVRBS0JnZ3Foa2pPUFFRREFnTkpBREJHQWlFQWs2UzhWeEpHSW9OLwpER0QyWDNCTENRWXJRUDdGMXBib0FpNXQwWldiWTFzQ0lRRHQzbWtPRGxvRDJKTmwyUyt5Rk1IaDNTODRlRWlJCmE5Ujg4dHRBMjIxU2JnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+																		"organizational_unit_identifier": "orderer"
+																	},
+																	"peer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSakNDQWV1Z0F3SUJBZ0lRTFNuS3BuTENXdVNEUHVmQmZGd0pGVEFLQmdncWhrak9QUVFEQWpCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTkM1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk5DNTFjMlZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUcweEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1SWXdGQVlEVlFRS0V3MXZjbWMwTG5WelpYSXVZMjl0TVJrd0Z3WURWUVFERXhCallTNXZjbWMwCkxuVnpaWEl1WTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRW1teGovNloxaTVldTJzeC8KTUVKSzdIcnVoeWdJS1YybHNselhYekhDNExUdFQ4dDF6NE9hdEZXT0lYNm1mTzZRUkFnOUlWQkRub1U1T1dVMQpma0lyU0tOdE1Hc3dEZ1lEVlIwUEFRSC9CQVFEQWdHbU1CMEdBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TUNCZ2dyCkJnRUZCUWNEQVRBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUNrR0ExVWREZ1FpQkNBS3pnTFdJTWtuRlpBTlJseVQKMXdJT3R2L1Zid0g5WmRKQXEvTFB2VkpiNVRBS0JnZ3Foa2pPUFFRREFnTkpBREJHQWlFQWs2UzhWeEpHSW9OLwpER0QyWDNCTENRWXJRUDdGMXBib0FpNXQwWldiWTFzQ0lRRHQzbWtPRGxvRDJKTmwyUyt5Rk1IaDNTODRlRWlJCmE5Ujg4dHRBMjIxU2JnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+																		"organizational_unit_identifier": "peer"
+																	}
+																},
+																"intermediate_certs": [],
+																"name": "Org4MSP",
+																"organizational_unit_identifiers": [],
+																"revocation_list": [],
+																"root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSakNDQWV1Z0F3SUJBZ0lRTFNuS3BuTENXdVNEUHVmQmZGd0pGVEFLQmdncWhrak9QUVFEQWpCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTkM1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk5DNTFjMlZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUcweEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1SWXdGQVlEVlFRS0V3MXZjbWMwTG5WelpYSXVZMjl0TVJrd0Z3WURWUVFERXhCallTNXZjbWMwCkxuVnpaWEl1WTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRW1teGovNloxaTVldTJzeC8KTUVKSzdIcnVoeWdJS1YybHNselhYekhDNExUdFQ4dDF6NE9hdEZXT0lYNm1mTzZRUkFnOUlWQkRub1U1T1dVMQpma0lyU0tOdE1Hc3dEZ1lEVlIwUEFRSC9CQVFEQWdHbU1CMEdBMVVkSlFRV01CUUdDQ3NHQVFVRkJ3TUNCZ2dyCkJnRUZCUWNEQVRBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUNrR0ExVWREZ1FpQkNBS3pnTFdJTWtuRlpBTlJseVQKMXdJT3R2L1Zid0g5WmRKQXEvTFB2VkpiNVRBS0JnZ3Foa2pPUFFRREFnTkpBREJHQWlFQWs2UzhWeEpHSW9OLwpER0QyWDNCTENRWXJRUDdGMXBib0FpNXQwWldiWTFzQ0lRRHQzbWtPRGxvRDJKTmwyUyt5Rk1IaDNTODRlRWlJCmE5Ujg4dHRBMjIxU2JnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+																],
+																"signing_identity": null,
+																"tls_intermediate_certs": [],
+																"tls_root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNUVENDQWZLZ0F3SUJBZ0lSQU4wZHlITVVpSHNORzNoM0s3WGhVcDB3Q2dZSUtvWkl6ajBFQXdJd2NERUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGakFVQmdOVkJBb1REVzl5WnpRdWRYTmxjaTVqYjIweEhEQWFCZ05WQkFNVEUzUnNjMk5oCkxtOXlaelF1ZFhObGNpNWpiMjB3SGhjTk1qVXdNVEl4TWpBeE5UQXdXaGNOTXpVd01URTVNakF4TlRBd1dqQncKTVFzd0NRWURWUVFHRXdKVlV6RVRNQkVHQTFVRUNCTUtRMkZzYVdadmNtNXBZVEVXTUJRR0ExVUVCeE1OVTJGdQpJRVp5WVc1amFYTmpiekVXTUJRR0ExVUVDaE1OYjNKbk5DNTFjMlZ5TG1OdmJURWNNQm9HQTFVRUF4TVRkR3h6ClkyRXViM0puTkM1MWMyVnlMbU52YlRCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQlAxVDYwTEoKZTNUMHNmaFR3U0V6aml2WFFJWkpLenl2VW1sNll2M1NKZFdla2FQZFBVcWlFOUJHS0t5emJwSzF4blY4eWJ5eQpRSGJHb1ZCY05hSXBSVkNqYlRCck1BNEdBMVVkRHdFQi93UUVBd0lCcGpBZEJnTlZIU1VFRmpBVUJnZ3JCZ0VGCkJRY0RBZ1lJS3dZQkJRVUhBd0V3RHdZRFZSMFRBUUgvQkFVd0F3RUIvekFwQmdOVkhRNEVJZ1FncHBHVHhOQXoKN0Ivd05KVk93Unl1QVZKVUVIZjRpS0h0SXpSRjNaTW9LS2t3Q2dZSUtvWkl6ajBFQXdJRFNRQXdSZ0loQU1CSApQck15TmlsZ1ozeUNuRUtvdDJCU3R4TzFuQktid0pmbTMvclQvRVk2QWlFQStMTCtBY1dhd2RJUllKU1g3dWh0CnoyOEIrcDhjWlFKTGU0RExEb3VXZUdVPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+																]
+															},
+															"type": 0
+														},
+														"version": "0"
+													}
+												},
+												"version": "1"
+											}
+										},
+										"mod_policy": "Admins",
+										"policies": {
+											"Admins": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "MAJORITY",
+														"sub_policy": "Admins"
+													}
+												},
+												"version": "0"
+											},
+											"Endorsement": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "MAJORITY",
+														"sub_policy": "Endorsement"
+													}
+												},
+												"version": "0"
+											},
+											"LifecycleEndorsement": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "MAJORITY",
+														"sub_policy": "Endorsement"
+													}
+												},
+												"version": "0"
+											},
+											"Readers": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "ANY",
+														"sub_policy": "Readers"
+													}
+												},
+												"version": "0"
+											},
+											"Writers": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "ANY",
+														"sub_policy": "Writers"
+													}
+												},
+												"version": "0"
+											}
+										},
+										"values": {
+											"Capabilities": {
+												"mod_policy": "Admins",
+												"value": {
+													"capabilities": {
+														"V2_0": {}
+													}
+												},
+												"version": "0"
+											}
+										},
+										"version": "1"
+									},
+									"Orderer": {
+										"groups": {
+											"OrdererOrg": {
+												"groups": {},
+												"mod_policy": "Admins",
+												"policies": {
+													"Admins": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "OrdererMSP",
+																			"role": "ADMIN"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Readers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "OrdererMSP",
+																			"role": "MEMBER"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													},
+													"Writers": {
+														"mod_policy": "Admins",
+														"policy": {
+															"type": 1,
+															"value": {
+																"identities": [
+																	{
+																		"principal": {
+																			"msp_identifier": "OrdererMSP",
+																			"role": "MEMBER"
+																		},
+																		"principal_classification": "ROLE"
+																	}
+																],
+																"rule": {
+																	"n_out_of": {
+																		"n": 1,
+																		"rules": [
+																			{
+																				"signed_by": 0
+																			}
+																		]
+																	}
+																},
+																"version": 0
+															}
+														},
+														"version": "0"
+													}
+												},
+												"values": {
+													"MSP": {
+														"mod_policy": "Admins",
+														"value": {
+															"config": {
+																"admins": [],
+																"crypto_config": {
+																	"identity_identifier_hash_function": "SHA256",
+																	"signature_hash_family": "SHA2"
+																},
+																"fabric_node_ous": {
+																	"admin_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNQRENDQWVPZ0F3SUJBZ0lRTlV3K1MyMS90dUZsOHlHOGo0RDhQVEFLQmdncWhrak9QUVFEQWpCcE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVVNQklHQTFVRUNoTUxiM0prWlhKbGNpNWpiMjB4RnpBVkJnTlZCQU1URG1OaExtOXlaR1Z5ClpYSXVZMjl0TUI0WERUSTFNREV5TVRJd01UVXdNRm9YRFRNMU1ERXhPVEl3TVRVd01Gb3dhVEVMTUFrR0ExVUUKQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1WTJsegpZMjh4RkRBU0JnTlZCQW9UQzI5eVpHVnlaWEl1WTI5dE1SY3dGUVlEVlFRREV3NWpZUzV2Y21SbGNtVnlMbU52CmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJCbUxnYzVDN3BuRmJaK2VWcnE1cmFROWJtWDUKb2wrc1M1YlJqSVd2eVhGZHlXMkVNVHBvQ0NWSzJROWxUZ0xPTWJQclNLbjNXd2szcjBtajBxQzNwaDZqYlRCcgpNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJS3dZQkJRVUhBd0V3CkR3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ2VhVlh2bVFrM0RqUmw1eVR1YXhHTFRyam5meXQKVmU4SHlldkhCYURWYnpZd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ0RHQWxNajNUV3pFSWh2K3BIMDM1VGk4VQpxK3VROWZKc1lrODZjY0F2eldNQ0lGMDFnQ3I3c3g3Vm5QSzRyYTBYNDR1cHJSUk1SSGVrNWg2NEd6Y0psaW9NCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+																		"organizational_unit_identifier": "admin"
+																	},
+																	"client_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNQRENDQWVPZ0F3SUJBZ0lRTlV3K1MyMS90dUZsOHlHOGo0RDhQVEFLQmdncWhrak9QUVFEQWpCcE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVVNQklHQTFVRUNoTUxiM0prWlhKbGNpNWpiMjB4RnpBVkJnTlZCQU1URG1OaExtOXlaR1Z5ClpYSXVZMjl0TUI0WERUSTFNREV5TVRJd01UVXdNRm9YRFRNMU1ERXhPVEl3TVRVd01Gb3dhVEVMTUFrR0ExVUUKQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1WTJsegpZMjh4RkRBU0JnTlZCQW9UQzI5eVpHVnlaWEl1WTI5dE1SY3dGUVlEVlFRREV3NWpZUzV2Y21SbGNtVnlMbU52CmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJCbUxnYzVDN3BuRmJaK2VWcnE1cmFROWJtWDUKb2wrc1M1YlJqSVd2eVhGZHlXMkVNVHBvQ0NWSzJROWxUZ0xPTWJQclNLbjNXd2szcjBtajBxQzNwaDZqYlRCcgpNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJS3dZQkJRVUhBd0V3CkR3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ2VhVlh2bVFrM0RqUmw1eVR1YXhHTFRyam5meXQKVmU4SHlldkhCYURWYnpZd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ0RHQWxNajNUV3pFSWh2K3BIMDM1VGk4VQpxK3VROWZKc1lrODZjY0F2eldNQ0lGMDFnQ3I3c3g3Vm5QSzRyYTBYNDR1cHJSUk1SSGVrNWg2NEd6Y0psaW9NCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+																		"organizational_unit_identifier": "client"
+																	},
+																	"enable": true,
+																	"orderer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNQRENDQWVPZ0F3SUJBZ0lRTlV3K1MyMS90dUZsOHlHOGo0RDhQVEFLQmdncWhrak9QUVFEQWpCcE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVVNQklHQTFVRUNoTUxiM0prWlhKbGNpNWpiMjB4RnpBVkJnTlZCQU1URG1OaExtOXlaR1Z5ClpYSXVZMjl0TUI0WERUSTFNREV5TVRJd01UVXdNRm9YRFRNMU1ERXhPVEl3TVRVd01Gb3dhVEVMTUFrR0ExVUUKQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1WTJsegpZMjh4RkRBU0JnTlZCQW9UQzI5eVpHVnlaWEl1WTI5dE1SY3dGUVlEVlFRREV3NWpZUzV2Y21SbGNtVnlMbU52CmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJCbUxnYzVDN3BuRmJaK2VWcnE1cmFROWJtWDUKb2wrc1M1YlJqSVd2eVhGZHlXMkVNVHBvQ0NWSzJROWxUZ0xPTWJQclNLbjNXd2szcjBtajBxQzNwaDZqYlRCcgpNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJS3dZQkJRVUhBd0V3CkR3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ2VhVlh2bVFrM0RqUmw1eVR1YXhHTFRyam5meXQKVmU4SHlldkhCYURWYnpZd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ0RHQWxNajNUV3pFSWh2K3BIMDM1VGk4VQpxK3VROWZKc1lrODZjY0F2eldNQ0lGMDFnQ3I3c3g3Vm5QSzRyYTBYNDR1cHJSUk1SSGVrNWg2NEd6Y0psaW9NCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+																		"organizational_unit_identifier": "orderer"
+																	},
+																	"peer_ou_identifier": {
+																		"certificate": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNQRENDQWVPZ0F3SUJBZ0lRTlV3K1MyMS90dUZsOHlHOGo0RDhQVEFLQmdncWhrak9QUVFEQWpCcE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVVNQklHQTFVRUNoTUxiM0prWlhKbGNpNWpiMjB4RnpBVkJnTlZCQU1URG1OaExtOXlaR1Z5ClpYSXVZMjl0TUI0WERUSTFNREV5TVRJd01UVXdNRm9YRFRNMU1ERXhPVEl3TVRVd01Gb3dhVEVMTUFrR0ExVUUKQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1WTJsegpZMjh4RkRBU0JnTlZCQW9UQzI5eVpHVnlaWEl1WTI5dE1SY3dGUVlEVlFRREV3NWpZUzV2Y21SbGNtVnlMbU52CmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJCbUxnYzVDN3BuRmJaK2VWcnE1cmFROWJtWDUKb2wrc1M1YlJqSVd2eVhGZHlXMkVNVHBvQ0NWSzJROWxUZ0xPTWJQclNLbjNXd2szcjBtajBxQzNwaDZqYlRCcgpNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJS3dZQkJRVUhBd0V3CkR3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ2VhVlh2bVFrM0RqUmw1eVR1YXhHTFRyam5meXQKVmU4SHlldkhCYURWYnpZd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ0RHQWxNajNUV3pFSWh2K3BIMDM1VGk4VQpxK3VROWZKc1lrODZjY0F2eldNQ0lGMDFnQ3I3c3g3Vm5QSzRyYTBYNDR1cHJSUk1SSGVrNWg2NEd6Y0psaW9NCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+																		"organizational_unit_identifier": "peer"
+																	}
+																},
+																"intermediate_certs": [],
+																"name": "OrdererMSP",
+																"organizational_unit_identifiers": [],
+																"revocation_list": [],
+																"root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNQRENDQWVPZ0F3SUJBZ0lRTlV3K1MyMS90dUZsOHlHOGo0RDhQVEFLQmdncWhrak9QUVFEQWpCcE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVVNQklHQTFVRUNoTUxiM0prWlhKbGNpNWpiMjB4RnpBVkJnTlZCQU1URG1OaExtOXlaR1Z5ClpYSXVZMjl0TUI0WERUSTFNREV5TVRJd01UVXdNRm9YRFRNMU1ERXhPVEl3TVRVd01Gb3dhVEVMTUFrR0ExVUUKQmhNQ1ZWTXhFekFSQmdOVkJBZ1RDa05oYkdsbWIzSnVhV0V4RmpBVUJnTlZCQWNURFZOaGJpQkdjbUZ1WTJsegpZMjh4RkRBU0JnTlZCQW9UQzI5eVpHVnlaWEl1WTI5dE1SY3dGUVlEVlFRREV3NWpZUzV2Y21SbGNtVnlMbU52CmJUQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJCbUxnYzVDN3BuRmJaK2VWcnE1cmFROWJtWDUKb2wrc1M1YlJqSVd2eVhGZHlXMkVNVHBvQ0NWSzJROWxUZ0xPTWJQclNLbjNXd2szcjBtajBxQzNwaDZqYlRCcgpNQTRHQTFVZER3RUIvd1FFQXdJQnBqQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBZ1lJS3dZQkJRVUhBd0V3CkR3WURWUjBUQVFIL0JBVXdBd0VCL3pBcEJnTlZIUTRFSWdRZ2VhVlh2bVFrM0RqUmw1eVR1YXhHTFRyam5meXQKVmU4SHlldkhCYURWYnpZd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZ0RHQWxNajNUV3pFSWh2K3BIMDM1VGk4VQpxK3VROWZKc1lrODZjY0F2eldNQ0lGMDFnQ3I3c3g3Vm5QSzRyYTBYNDR1cHJSUk1SSGVrNWg2NEd6Y0psaW9NCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"
+																],
+																"signing_identity": null,
+																"tls_intermediate_certs": [],
+																"tls_root_certs": [
+																	"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNSRENDQWVxZ0F3SUJBZ0lSQUw4WnJOZmU2SmlCMlcxZE85SHRMQmd3Q2dZSUtvWkl6ajBFQXdJd2JERUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGREFTQmdOVkJBb1RDMjl5WkdWeVpYSXVZMjl0TVJvd0dBWURWUVFERXhGMGJITmpZUzV2CmNtUmxjbVZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUd3eEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1SUXdFZ1lEVlFRS0V3dHZjbVJsY21WeUxtTnZiVEVhTUJnR0ExVUVBeE1SZEd4elkyRXViM0prClpYSmxjaTVqYjIwd1dUQVRCZ2NxaGtqT1BRSUJCZ2dxaGtqT1BRTUJCd05DQUFUZ0xhOGFlbGJUNm9Vb20wNTcKVW80SGxPYTlOVHBCb2RrbUt0blhLUG04RnlkaCtLREV1OTZyZUE1TWlucnZQRHlJTC9MQ01nbVNwR3ZMKys2VwpwRnN2bzIwd2F6QU9CZ05WSFE4QkFmOEVCQU1DQWFZd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3SUdDQ3NHCkFRVUZCd01CTUE4R0ExVWRFd0VCL3dRRk1BTUJBZjh3S1FZRFZSME9CQ0lFSUlHYldPZmpxdDNYZ3dqSDRSOEkKZUd6dm82N3NGZVR4MnF1K0RJSVk2czJNTUFvR0NDcUdTTTQ5QkFNQ0EwZ0FNRVVDSUVXTU5BUFoyV2JzTW5YUQpKZmJVa1R1WVI3ek9nb2REV0kyMDhJb1Z5OUI5QWlFQTVReVloV2c0UG82WlE5N2cwbkxLMnFOcHRNaUNxZ01qCnNaUkxqdk1GZnFjPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg=="
+																]
+															},
+															"type": 0
+														},
+														"version": "0"
+													}
+												},
+												"version": "0"
+											}
+										},
+										"mod_policy": "Admins",
+										"policies": {
+											"Admins": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "MAJORITY",
+														"sub_policy": "Admins"
+													}
+												},
+												"version": "0"
+											},
+											"BlockValidation": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "ANY",
+														"sub_policy": "Writers"
+													}
+												},
+												"version": "0"
+											},
+											"Readers": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "ANY",
+														"sub_policy": "Readers"
+													}
+												},
+												"version": "0"
+											},
+											"Writers": {
+												"mod_policy": "Admins",
+												"policy": {
+													"type": 3,
+													"value": {
+														"rule": "ANY",
+														"sub_policy": "Writers"
+													}
+												},
+												"version": "0"
+											}
+										},
+										"values": {
+											"BatchSize": {
+												"mod_policy": "Admins",
+												"value": {
+													"absolute_max_bytes": 103809024,
+													"max_message_count": 10,
+													"preferred_max_bytes": 524288
+												},
+												"version": "0"
+											},
+											"BatchTimeout": {
+												"mod_policy": "Admins",
+												"value": {
+													"timeout": "2s"
+												},
+												"version": "0"
+											},
+											"Capabilities": {
+												"mod_policy": "Admins",
+												"value": {
+													"capabilities": {
+														"V2_0": {}
+													}
+												},
+												"version": "0"
+											},
+											"ChannelRestrictions": {
+												"mod_policy": "Admins",
+												"value": null,
+												"version": "0"
+											},
+											"ConsensusType": {
+												"mod_policy": "Admins",
+												"value": {
+													"metadata": {
+														"consenters": [
+															{
+																"client_tls_cert": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNhakNDQWhHZ0F3SUJBZ0lSQVBJSU8zY3I2aXplT3krQXllYnlSUUl3Q2dZSUtvWkl6ajBFQXdJd2JERUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGREFTQmdOVkJBb1RDMjl5WkdWeVpYSXVZMjl0TVJvd0dBWURWUVFERXhGMGJITmpZUzV2CmNtUmxjbVZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUZneEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1Sd3dHZ1lEVlFRREV4TnZjbVJsY21WeUxtOXlaR1Z5WlhJdVkyOXRNRmt3RXdZSEtvWkl6ajBDCkFRWUlLb1pJemowREFRY0RRZ0FFdm5BL2VsMHNVSXVpZCtBQnpTUWF4TzJaNlIwSTZyYlR6VUhqcFo3eTZOb2QKY1BvRGJaMkpvTHRLZ2lFY2d1dkRKWUIyZUVnbThVMjExOHJFVXZoOUlhT0JwekNCcERBT0JnTlZIUThCQWY4RQpCQU1DQmFBd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRkJ3TUNNQXdHQTFVZEV3RUIvd1FDCk1BQXdLd1lEVlIwakJDUXdJb0FnZ1p0WTUrT3EzZGVEQ01maEh3aDRiTytqcnV3VjVQSGFxNzRNZ2hqcXpZd3cKT0FZRFZSMFJCREV3TDRJVGIzSmtaWEpsY2k1dmNtUmxjbVZ5TG1OdmJZSUhiM0prWlhKbGNvSUpiRzlqWVd4bwpiM04waHdSL0FBQUJNQW9HQ0NxR1NNNDlCQU1DQTBjQU1FUUNJSDE1cDhjTGY2MUQzd1I4eEJZMTZYUVR6NllTCjRGVmhpaHJGczlBQW9PQStBaUFqNTIyU3FMYTBYdkIveVhZZVk2S25oZlM5Z2RhR3ZTRFE5dmtONEtIZUhnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+																"host": "orderer.orderer.com",
+																"port": 7050,
+																"server_tls_cert": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNhakNDQWhHZ0F3SUJBZ0lSQVBJSU8zY3I2aXplT3krQXllYnlSUUl3Q2dZSUtvWkl6ajBFQXdJd2JERUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGREFTQmdOVkJBb1RDMjl5WkdWeVpYSXVZMjl0TVJvd0dBWURWUVFERXhGMGJITmpZUzV2CmNtUmxjbVZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUZneEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1Sd3dHZ1lEVlFRREV4TnZjbVJsY21WeUxtOXlaR1Z5WlhJdVkyOXRNRmt3RXdZSEtvWkl6ajBDCkFRWUlLb1pJemowREFRY0RRZ0FFdm5BL2VsMHNVSXVpZCtBQnpTUWF4TzJaNlIwSTZyYlR6VUhqcFo3eTZOb2QKY1BvRGJaMkpvTHRLZ2lFY2d1dkRKWUIyZUVnbThVMjExOHJFVXZoOUlhT0JwekNCcERBT0JnTlZIUThCQWY4RQpCQU1DQmFBd0hRWURWUjBsQkJZd0ZBWUlLd1lCQlFVSEF3RUdDQ3NHQVFVRkJ3TUNNQXdHQTFVZEV3RUIvd1FDCk1BQXdLd1lEVlIwakJDUXdJb0FnZ1p0WTUrT3EzZGVEQ01maEh3aDRiTytqcnV3VjVQSGFxNzRNZ2hqcXpZd3cKT0FZRFZSMFJCREV3TDRJVGIzSmtaWEpsY2k1dmNtUmxjbVZ5TG1OdmJZSUhiM0prWlhKbGNvSUpiRzlqWVd4bwpiM04waHdSL0FBQUJNQW9HQ0NxR1NNNDlCQU1DQTBjQU1FUUNJSDE1cDhjTGY2MUQzd1I4eEJZMTZYUVR6NllTCjRGVmhpaHJGczlBQW9PQStBaUFqNTIyU3FMYTBYdkIveVhZZVk2S25oZlM5Z2RhR3ZTRFE5dmtONEtIZUhnPT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+															}
+														],
+														"options": {
+															"election_tick": 10,
+															"heartbeat_tick": 1,
+															"max_inflight_blocks": 5,
+															"snapshot_interval_size": 16777216,
+															"tick_interval": "500ms"
+														}
+													},
+													"state": "STATE_NORMAL",
+													"type": "etcdraft"
+												},
+												"version": "0"
+											}
+										},
+										"version": "0"
+									}
+								},
+								"mod_policy": "Admins",
+								"policies": {
+									"Admins": {
+										"mod_policy": "Admins",
+										"policy": {
+											"type": 3,
+											"value": {
+												"rule": "MAJORITY",
+												"sub_policy": "Admins"
+											}
+										},
+										"version": "0"
+									},
+									"Readers": {
+										"mod_policy": "Admins",
+										"policy": {
+											"type": 3,
+											"value": {
+												"rule": "ANY",
+												"sub_policy": "Readers"
+											}
+										},
+										"version": "0"
+									},
+									"Writers": {
+										"mod_policy": "Admins",
+										"policy": {
+											"type": 3,
+											"value": {
+												"rule": "ANY",
+												"sub_policy": "Writers"
+											}
+										},
+										"version": "0"
+									}
+								},
+								"values": {
+									"BlockDataHashingStructure": {
+										"mod_policy": "Admins",
+										"value": {
+											"width": 4294967295
+										},
+										"version": "0"
+									},
+									"Capabilities": {
+										"mod_policy": "Admins",
+										"value": {
+											"capabilities": {
+												"V2_0": {}
+											}
+										},
+										"version": "0"
+									},
+									"Consortium": {
+										"mod_policy": "Admins",
+										"value": {
+											"name": "SampleConsortium"
+										},
+										"version": "0"
+									},
+									"HashingAlgorithm": {
+										"mod_policy": "Admins",
+										"value": {
+											"name": "SHA256"
+										},
+										"version": "0"
+									},
+									"OrdererAddresses": {
+										"mod_policy": "/Channel/Orderer/Admins",
+										"value": {
+											"addresses": [
+												"orderer.orderer.com:7050"
+											]
+										},
+										"version": "0"
+									}
+								},
+								"version": "0"
+							},
+							"sequence": "5"
+						},
+						"last_update": {
+							"payload": {
+								"data": {
+									"config_update": {
+										"channel_id": "vehiclechannel",
+										"isolated_data": {},
+										"read_set": {
+											"groups": {
+												"Application": {
+													"groups": {
+														"Org4MSP": {
+															"groups": {},
+															"mod_policy": "",
+															"policies": {
+																"Admins": {
+																	"mod_policy": "",
+																	"policy": null,
+																	"version": "0"
+																},
+																"Endorsement": {
+																	"mod_policy": "",
+																	"policy": null,
+																	"version": "0"
+																},
+																"Readers": {
+																	"mod_policy": "",
+																	"policy": null,
+																	"version": "0"
+																},
+																"Writers": {
+																	"mod_policy": "",
+																	"policy": null,
+																	"version": "0"
+																}
+															},
+															"values": {
+																"MSP": {
+																	"mod_policy": "",
+																	"value": null,
+																	"version": "0"
+																}
+															},
+															"version": "0"
+														}
+													},
+													"mod_policy": "",
+													"policies": {},
+													"values": {},
+													"version": "1"
+												}
+											},
+											"mod_policy": "",
+											"policies": {},
+											"values": {},
+											"version": "0"
+										},
+										"write_set": {
+											"groups": {
+												"Application": {
+													"groups": {
+														"Org4MSP": {
+															"groups": {},
+															"mod_policy": "Admins",
+															"policies": {
+																"Admins": {
+																	"mod_policy": "",
+																	"policy": null,
+																	"version": "0"
+																},
+																"Endorsement": {
+																	"mod_policy": "",
+																	"policy": null,
+																	"version": "0"
+																},
+																"Readers": {
+																	"mod_policy": "",
+																	"policy": null,
+																	"version": "0"
+																},
+																"Writers": {
+																	"mod_policy": "",
+																	"policy": null,
+																	"version": "0"
+																}
+															},
+															"values": {
+																"AnchorPeers": {
+																	"mod_policy": "Admins",
+																	"value": {
+																		"anchor_peers": [
+																			{
+																				"host": "peer0.org4.user.com",
+																				"port": 13051
+																			}
+																		]
+																	},
+																	"version": "0"
+																},
+																"MSP": {
+																	"mod_policy": "",
+																	"value": null,
+																	"version": "0"
+																}
+															},
+															"version": "1"
+														}
+													},
+													"mod_policy": "",
+													"policies": {},
+													"values": {},
+													"version": "1"
+												}
+											},
+											"mod_policy": "",
+											"policies": {},
+											"values": {},
+											"version": "0"
+										}
+									},
+									"signatures": [
+										{
+											"signature": "MEQCIE+lOslYWG2RlimWbHZrj6CuZGDdo/JLyD6XXamh5L2oAiB6uK6O5jRoaO48+azyjXW3yV2vsQPjRxdA6aUuSJxzHg==",
+											"signature_header": {
+												"creator": {
+													"id_bytes": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNIekNDQWNhZ0F3SUJBZ0lRZWNGSndicmFicVpTUytXQ3JNNWh0VEFLQmdncWhrak9QUVFEQWpCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTkM1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk5DNTFjMlZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUdneEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1RNHdEQVlEVlFRTEV3VmhaRzFwYmpFY01Cb0dBMVVFQXd3VFFXUnRhVzVBYjNKbk5DNTFjMlZ5CkxtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCTDZXWWtwVldhRzd1aXd4YlRiL0xQK2QKK0JqOGRFdE9CMGprN0RqY3VnQjk3aGNOUVRkNFE0WjNYY09yQ085NmwzSUh6UnZXUlNmK1BkcUx0aWZNQ3BhagpUVEJMTUE0R0ExVWREd0VCL3dRRUF3SUhnREFNQmdOVkhSTUJBZjhFQWpBQU1Dc0dBMVVkSXdRa01DS0FJQXJPCkF0WWd5U2NWa0ExR1hKUFhBZzYyLzlWdkFmMWwwa0NyOHMrOVVsdmxNQW9HQ0NxR1NNNDlCQU1DQTBjQU1FUUMKSUdwcUFMNW1TeFVOL0VCYnMxUEJoY2h1cnJEVXdQOU1SZ2twdFdMSzR3QnpBaUJwRWFVcU5VZUdodi9icDd6UgpJMm1IbWdzemJvNG95ZGVzWXZTdklGdDhyUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+													"mspid": "Org4MSP"
+												},
+												"nonce": "j+AxXXZLEuYiqR6elcwhnhx6vKUv0thy"
+											}
+										}
+									]
+								},
+								"header": {
+									"channel_header": {
+										"channel_id": "vehiclechannel",
+										"epoch": "0",
+										"extension": null,
+										"timestamp": "2025-01-30T12:02:34Z",
+										"tls_cert_hash": null,
+										"tx_id": "",
+										"type": 2,
+										"version": 0
+									},
+									"signature_header": {
+										"creator": {
+											"id_bytes": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNIekNDQWNhZ0F3SUJBZ0lRZWNGSndicmFicVpTUytXQ3JNNWh0VEFLQmdncWhrak9QUVFEQWpCdE1Rc3cKQ1FZRFZRUUdFd0pWVXpFVE1CRUdBMVVFQ0JNS1EyRnNhV1p2Y201cFlURVdNQlFHQTFVRUJ4TU5VMkZ1SUVaeQpZVzVqYVhOamJ6RVdNQlFHQTFVRUNoTU5iM0puTkM1MWMyVnlMbU52YlRFWk1CY0dBMVVFQXhNUVkyRXViM0puCk5DNTFjMlZ5TG1OdmJUQWVGdzB5TlRBeE1qRXlNREUxTURCYUZ3MHpOVEF4TVRreU1ERTFNREJhTUdneEN6QUoKQmdOVkJBWVRBbFZUTVJNd0VRWURWUVFJRXdwRFlXeHBabTl5Ym1saE1SWXdGQVlEVlFRSEV3MVRZVzRnUm5KaApibU5wYzJOdk1RNHdEQVlEVlFRTEV3VmhaRzFwYmpFY01Cb0dBMVVFQXd3VFFXUnRhVzVBYjNKbk5DNTFjMlZ5CkxtTnZiVEJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCTDZXWWtwVldhRzd1aXd4YlRiL0xQK2QKK0JqOGRFdE9CMGprN0RqY3VnQjk3aGNOUVRkNFE0WjNYY09yQ085NmwzSUh6UnZXUlNmK1BkcUx0aWZNQ3BhagpUVEJMTUE0R0ExVWREd0VCL3dRRUF3SUhnREFNQmdOVkhSTUJBZjhFQWpBQU1Dc0dBMVVkSXdRa01DS0FJQXJPCkF0WWd5U2NWa0ExR1hKUFhBZzYyLzlWdkFmMWwwa0NyOHMrOVVsdmxNQW9HQ0NxR1NNNDlCQU1DQTBjQU1FUUMKSUdwcUFMNW1TeFVOL0VCYnMxUEJoY2h1cnJEVXdQOU1SZ2twdFdMSzR3QnpBaUJwRWFVcU5VZUdodi9icDd6UgpJMm1IbWdzemJvNG95ZGVzWXZTdklGdDhyUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",
+											"mspid": "Org4MSP"
+										},
+										"nonce": "DiD532YgvemNC2gsVFdlXE1OObYhWEh3"
+									}
+								}
+							},
+							"signature": "MEQCID38jsP/35yZdDg4veZU+MMyaF0p1Hq7ReCEuvguIkB5AiAxNxJq6lD3JMSnpgm4SNYAnq8q9IXsB5ipEJx3WkYmrA=="
+						}
+					},
+					"header": {
+						"channel_header": {
+							"channel_id": "vehiclechannel",
+							"epoch": "0",
+							"extension": null,
+							"timestamp": "2025-01-30T12:02:34Z",
+							"tls_cert_hash": null,
+							"tx_id": "",
+							"type": 1,
+							"version": 0
+						},
+						"signature_header": {
+							"creator": {
+								"id_bytes": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNIakNDQWNXZ0F3SUJBZ0lSQU9BOEJCSzBOWmNRUWUrbUU3UEkrajB3Q2dZSUtvWkl6ajBFQXdJd2FURUwKTUFrR0ExVUVCaE1DVlZNeEV6QVJCZ05WQkFnVENrTmhiR2xtYjNKdWFXRXhGakFVQmdOVkJBY1REVk5oYmlCRwpjbUZ1WTJselkyOHhGREFTQmdOVkJBb1RDMjl5WkdWeVpYSXVZMjl0TVJjd0ZRWURWUVFERXc1allTNXZjbVJsCmNtVnlMbU52YlRBZUZ3MHlOVEF4TWpFeU1ERTFNREJhRncwek5UQXhNVGt5TURFMU1EQmFNR294Q3pBSkJnTlYKQkFZVEFsVlRNUk13RVFZRFZRUUlFd3BEWVd4cFptOXlibWxoTVJZd0ZBWURWUVFIRXcxVFlXNGdSbkpoYm1OcApjMk52TVJBd0RnWURWUVFMRXdkdmNtUmxjbVZ5TVJ3d0dnWURWUVFERXhOdmNtUmxjbVZ5TG05eVpHVnlaWEl1ClkyOXRNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUVaN2doM1Q4NFFRWm1zUkJ6dEIyK05SYXcKQkpoTnM4RmNhWCsxY0hqbTVyMEZpNklDVzhjWGlUQ2t3Y2dzOE1lL1lsc1pDcEhTMUE1YkdGTHFsck5UQTZOTgpNRXN3RGdZRFZSMFBBUUgvQkFRREFnZUFNQXdHQTFVZEV3RUIvd1FDTUFBd0t3WURWUjBqQkNRd0lvQWdlYVZYCnZtUWszRGpSbDV5VHVheEdMVHJqbmZ5dFZlOEh5ZXZIQmFEVmJ6WXdDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWcKRnc3Y1J0SmZyUFQ2S01jc0toaCtQNGpIQ0MvVXdUY2ZHRVdNd1BZTTlFQUNJQmZLeHRDUnk2OXlrcHYwZ3AxagpTZHNwV0ljVUdTZVJuY3pkWFdNdVBVK2kKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=",
+								"mspid": "OrdererMSP"
+							},
+							"nonce": "i0/JAz3E6RbON1UouwB+EjoN2nJ48fWm"
+						}
+					}
+				},
+				"signature": "MEQCIBDDqQnIj/s0O+G5nChpdPFu+/2lNqgO1LuDe46/V3iOAiAvR2E1ZE57Tj+qdCpjZg2DeoyVK/Ozy3RJ4SiiLiMu0A=="
+			}
+		]
+	},
+	"header": {
+		"data_hash": "pFSMnIkxcx/ikJsBkIrriNUA8Kpb5Wb/xFkob42m4g4=",
+		"number": "4",
+		"previous_hash": "XqdzPB7BGdf+AeK1txw7gW7Xo+N5mvahqpaQKkOxR18="
+	},
+	"metadata": {
+		"metadata": [
+			"Cg8KAggEEgkKBwoBARACGAYSkQcKxgYKqQYKCk9yZGVyZXJNU1ASmgYtLS0tLUJFR0lOIENFUlRJRklDQVRFLS0tLS0KTUlJQ0hqQ0NBY1dnQXdJQkFnSVJBT0E4QkJLME5aY1FRZSttRTdQSStqMHdDZ1lJS29aSXpqMEVBd0l3YVRFTApNQWtHQTFVRUJoTUNWVk14RXpBUkJnTlZCQWdUQ2tOaGJHbG1iM0p1YVdFeEZqQVVCZ05WQkFjVERWTmhiaUJHCmNtRnVZMmx6WTI4eEZEQVNCZ05WQkFvVEMyOXlaR1Z5WlhJdVkyOXRNUmN3RlFZRFZRUURFdzVqWVM1dmNtUmwKY21WeUxtTnZiVEFlRncweU5UQXhNakV5TURFMU1EQmFGdzB6TlRBeE1Ua3lNREUxTURCYU1Hb3hDekFKQmdOVgpCQVlUQWxWVE1STXdFUVlEVlFRSUV3cERZV3hwWm05eWJtbGhNUll3RkFZRFZRUUhFdzFUWVc0Z1JuSmhibU5wCmMyTnZNUkF3RGdZRFZRUUxFd2R2Y21SbGNtVnlNUnd3R2dZRFZRUURFeE52Y21SbGNtVnlMbTl5WkdWeVpYSXUKWTI5dE1Ga3dFd1lIS29aSXpqMENBUVlJS29aSXpqMERBUWNEUWdBRVo3Z2gzVDg0UVFabXNSQnp0QjIrTlJhdwpCSmhOczhGY2FYKzFjSGptNXIwRmk2SUNXOGNYaVRDa3djZ3M4TWUvWWxzWkNwSFMxQTViR0ZMcWxyTlRBNk5OCk1Fc3dEZ1lEVlIwUEFRSC9CQVFEQWdlQU1Bd0dBMVVkRXdFQi93UUNNQUF3S3dZRFZSMGpCQ1F3SW9BZ2VhVlgKdm1RazNEalJsNXlUdWF4R0xUcmpuZnl0VmU4SHlldkhCYURWYnpZd0NnWUlLb1pJemowRUF3SURSd0F3UkFJZwpGdzdjUnRKZnJQVDZLTWNzS2hoK1A0akhDQy9Vd1RjZkdFV013UFlNOUVBQ0lCZkt4dENSeTY5eWtwdjBncDFqClNkc3BXSWNVR1NlUm5jemRYV011UFUraQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tChIYTUTCkaKAJNq1siGYPB5iAzLvXWW8u3ZVEkYwRAIgQGNtZ8jKvvSZdGwoshQB7rHpAtiRNKwi/zWeMhhO07gCIBjJKU7CuTIj7vy4PGqTXCXkFqfKTqbccYvwVrEltX52",
+			"CgIIBA==",
+			"",
+			"",
+			""
+		]
+	}
+}

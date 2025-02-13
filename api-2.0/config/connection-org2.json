@@ -1,0 +1,62 @@
+{
+    "name": "first-network-org2",
+    "version": "1.0.0",
+    "client": {
+        "organization": "Org2",
+        "connection": {
+            "timeout": {
+                "peer": {
+                    "endorser": "300"
+                }
+            }
+        }
+    },
+    "organizations": {
+        "Org2": {
+            "mspid": "Org2MSP",
+            "peers": [
+                "peer0.org2.trafik.com",
+                "peer1.org2.trafik.com"
+            ],
+            "certificateAuthorities": [
+                "ca.org2.trafik.com"
+            ]
+        }
+    },
+    "peers": {
+        "peer0.org2.trafik.com": {
+            "url": "grpcs://localhost:9051",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICVDCCAfqgAwIBAgIRAMJvwGnNpF9LfxlJhkpbiVwwCgYIKoZIzj0EAwIwdDEL\nMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDVNhbiBG\ncmFuY2lzY28xGDAWBgNVBAoTD29yZzIudHJhZmlrLmNvbTEeMBwGA1UEAxMVdGxz\nY2Eub3JnMi50cmFmaWsuY29tMB4XDTI1MDEyMTIwMTUwMFoXDTM1MDExOTIwMTUw\nMFowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcT\nDVNhbiBGcmFuY2lzY28xGDAWBgNVBAoTD29yZzIudHJhZmlrLmNvbTEeMBwGA1UE\nAxMVdGxzY2Eub3JnMi50cmFmaWsuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD\nQgAEC9mU5B6ZSNAId48dPYdl8q2Q3fQwi1Ufj25KCHlY6hHoXTa3OS6o1tdNagnQ\n07paL23q7zXBAl9jEgJHxI3iWqNtMGswDgYDVR0PAQH/BAQDAgGmMB0GA1UdJQQW\nMBQGCCsGAQUFBwMCBggrBgEFBQcDATAPBgNVHRMBAf8EBTADAQH/MCkGA1UdDgQi\nBCA0ykqycldbQp8CkW3K5PVAFHFv8eWws+txkUSJdCxfITAKBggqhkjOPQQDAgNI\nADBFAiEAnqMnU5bJkvBaIuNMniciK31WFRH8poiuigXSaUZTATwCIG2gy4ObJ4Cf\npNLwP9nsXK6Txyw/xaht3FphXyuuAkBq\n-----END CERTIFICATE-----\n"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer0.org2.trafik.com",
+                "hostnameOverride": "peer0.org2.trafik.com"
+            }
+        },
+	"peer1.org2.trafik.com": {
+            "url": "grpcs://localhost:10051",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICVDCCAfqgAwIBAgIRAMJvwGnNpF9LfxlJhkpbiVwwCgYIKoZIzj0EAwIwdDEL\nMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDVNhbiBG\ncmFuY2lzY28xGDAWBgNVBAoTD29yZzIudHJhZmlrLmNvbTEeMBwGA1UEAxMVdGxz\nY2Eub3JnMi50cmFmaWsuY29tMB4XDTI1MDEyMTIwMTUwMFoXDTM1MDExOTIwMTUw\nMFowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcT\nDVNhbiBGcmFuY2lzY28xGDAWBgNVBAoTD29yZzIudHJhZmlrLmNvbTEeMBwGA1UE\nAxMVdGxzY2Eub3JnMi50cmFmaWsuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD\nQgAEC9mU5B6ZSNAId48dPYdl8q2Q3fQwi1Ufj25KCHlY6hHoXTa3OS6o1tdNagnQ\n07paL23q7zXBAl9jEgJHxI3iWqNtMGswDgYDVR0PAQH/BAQDAgGmMB0GA1UdJQQW\nMBQGCCsGAQUFBwMCBggrBgEFBQcDATAPBgNVHRMBAf8EBTADAQH/MCkGA1UdDgQi\nBCA0ykqycldbQp8CkW3K5PVAFHFv8eWws+txkUSJdCxfITAKBggqhkjOPQQDAgNI\nADBFAiEAnqMnU5bJkvBaIuNMniciK31WFRH8poiuigXSaUZTATwCIG2gy4ObJ4Cf\npNLwP9nsXK6Txyw/xaht3FphXyuuAkBq\n-----END CERTIFICATE-----\n"
+            },
+            "grpcOptions": {
+                "ssl-target-name-override": "peer1.org2.trafik.com",
+                "hostnameOverride": "peer1.org2.trafik.com"
+            }
+        }
+
+	
+    },
+    "certificateAuthorities": {
+        "ca.org2.trafik.com": {
+            "url": "https://localhost:8054",
+            "caName": "ca.org2.trafik.com",
+            "tlsCACerts": {
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICTTCCAfOgAwIBAgIQYb5XPp2Akkz3jmxGGII9xzAKBggqhkjOPQQDAjBxMQsw\nCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNU2FuIEZy\nYW5jaXNjbzEYMBYGA1UEChMPb3JnMi50cmFmaWsuY29tMRswGQYDVQQDExJjYS5v\ncmcyLnRyYWZpay5jb20wHhcNMjUwMTIxMjAxNTAwWhcNMzUwMTE5MjAxNTAwWjBx\nMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNU2Fu\nIEZyYW5jaXNjbzEYMBYGA1UEChMPb3JnMi50cmFmaWsuY29tMRswGQYDVQQDExJj\nYS5vcmcyLnRyYWZpay5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATxfwlv\nOcoTzVzy1TD9kkwt3ybNh5fXi4kSG1OQGa+SEfpOjB57dcLc3cypmwm5Y1grS/Xi\nap0k6GhRMhQRl04no20wazAOBgNVHQ8BAf8EBAMCAaYwHQYDVR0lBBYwFAYIKwYB\nBQUHAwIGCCsGAQUFBwMBMA8GA1UdEwEB/wQFMAMBAf8wKQYDVR0OBCIEIAtTkRI9\nafSK1su3Z5C0VzhsTWuu0A5bIjz13IXGLx4lMAoGCCqGSM49BAMCA0gAMEUCIH9K\nhsYnk7tY5FkR9BWjAhGK0dCmFrIFiGNwCjJX82iRAiEAqeGAr/dm1ua+WNyeNAdL\nW90THPL1UPSdMAMBVXpvzdQ=\n-----END CERTIFICATE-----\n"
+            },
+            "httpOptions": {
+                "verify": false
+            }
+        }
+    }
+}
