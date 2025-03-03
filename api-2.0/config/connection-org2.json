@@ -15,44 +15,44 @@
         "Org2": {
             "mspid": "Org2MSP",
             "peers": [
-                "peer0.org2.trafik.com",
-                "peer1.org2.trafik.com"
+                "peer0.org2.example.com",
+                "peer1.org2.example.com"
             ],
             "certificateAuthorities": [
-                "ca.org2.trafik.com"
+                "ca.org2.example.com"
             ]
         }
     },
     "peers": {
-        "peer0.org2.trafik.com": {
+        "peer0.org2.example.com": {
             "url": "grpcs://localhost:9051",
             "tlsCACerts": {
-                "pem": "-----BEGIN CERTIFICATE-----\nMIICVDCCAfqgAwIBAgIRAMJvwGnNpF9LfxlJhkpbiVwwCgYIKoZIzj0EAwIwdDEL\nMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDVNhbiBG\ncmFuY2lzY28xGDAWBgNVBAoTD29yZzIudHJhZmlrLmNvbTEeMBwGA1UEAxMVdGxz\nY2Eub3JnMi50cmFmaWsuY29tMB4XDTI1MDEyMTIwMTUwMFoXDTM1MDExOTIwMTUw\nMFowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcT\nDVNhbiBGcmFuY2lzY28xGDAWBgNVBAoTD29yZzIudHJhZmlrLmNvbTEeMBwGA1UE\nAxMVdGxzY2Eub3JnMi50cmFmaWsuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD\nQgAEC9mU5B6ZSNAId48dPYdl8q2Q3fQwi1Ufj25KCHlY6hHoXTa3OS6o1tdNagnQ\n07paL23q7zXBAl9jEgJHxI3iWqNtMGswDgYDVR0PAQH/BAQDAgGmMB0GA1UdJQQW\nMBQGCCsGAQUFBwMCBggrBgEFBQcDATAPBgNVHRMBAf8EBTADAQH/MCkGA1UdDgQi\nBCA0ykqycldbQp8CkW3K5PVAFHFv8eWws+txkUSJdCxfITAKBggqhkjOPQQDAgNI\nADBFAiEAnqMnU5bJkvBaIuNMniciK31WFRH8poiuigXSaUZTATwCIG2gy4ObJ4Cf\npNLwP9nsXK6Txyw/xaht3FphXyuuAkBq\n-----END CERTIFICATE-----\n"
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICVzCCAf2gAwIBAgIQb6/lu/hjB5hJgXIpqgI1kTAKBggqhkjOPQQDAjB2MQsw\nCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNU2FuIEZy\nYW5jaXNjbzEZMBcGA1UEChMQb3JnMi5leGFtcGxlLmNvbTEfMB0GA1UEAxMWdGxz\nY2Eub3JnMi5leGFtcGxlLmNvbTAeFw0yMDA4MjkwNTMxMDBaFw0zMDA4MjcwNTMx\nMDBaMHYxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQH\nEw1TYW4gRnJhbmNpc2NvMRkwFwYDVQQKExBvcmcyLmV4YW1wbGUuY29tMR8wHQYD\nVQQDExZ0bHNjYS5vcmcyLmV4YW1wbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0D\nAQcDQgAE17xXawtHw2vKU3RPyhTT13XvZRkyVP8PoVSL14q04oj391gityYaIj+q\nX/Hmxxjgb1CxjjhknXKbSZG1vi8DmKNtMGswDgYDVR0PAQH/BAQDAgGmMB0GA1Ud\nJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDATAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCC2XhTLcU9aCNcXM2rADOjPZ3JuZChVM4+ZLOn+pqlB9zAKBggqhkjOPQQD\nAgNIADBFAiB70E6S2M1RCeSemguxPEzH4fFEqK+eVaPpMZ0mX3bhRAIhAKYk6hgu\nu54m9CrBgEc6ckg6I/EUmfNEWAiwlLC2/A73\n-----END CERTIFICATE-----\n"
             },
             "grpcOptions": {
-                "ssl-target-name-override": "peer0.org2.trafik.com",
-                "hostnameOverride": "peer0.org2.trafik.com"
+                "ssl-target-name-override": "peer0.org2.example.com",
+                "hostnameOverride": "peer0.org2.example.com"
             }
         },
-	"peer1.org2.trafik.com": {
+	"peer1.org2.example.com": {
             "url": "grpcs://localhost:10051",
             "tlsCACerts": {
-                "pem": "-----BEGIN CERTIFICATE-----\nMIICVDCCAfqgAwIBAgIRAMJvwGnNpF9LfxlJhkpbiVwwCgYIKoZIzj0EAwIwdDEL\nMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcTDVNhbiBG\ncmFuY2lzY28xGDAWBgNVBAoTD29yZzIudHJhZmlrLmNvbTEeMBwGA1UEAxMVdGxz\nY2Eub3JnMi50cmFmaWsuY29tMB4XDTI1MDEyMTIwMTUwMFoXDTM1MDExOTIwMTUw\nMFowdDELMAkGA1UEBhMCVVMxEzARBgNVBAgTCkNhbGlmb3JuaWExFjAUBgNVBAcT\nDVNhbiBGcmFuY2lzY28xGDAWBgNVBAoTD29yZzIudHJhZmlrLmNvbTEeMBwGA1UE\nAxMVdGxzY2Eub3JnMi50cmFmaWsuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcD\nQgAEC9mU5B6ZSNAId48dPYdl8q2Q3fQwi1Ufj25KCHlY6hHoXTa3OS6o1tdNagnQ\n07paL23q7zXBAl9jEgJHxI3iWqNtMGswDgYDVR0PAQH/BAQDAgGmMB0GA1UdJQQW\nMBQGCCsGAQUFBwMCBggrBgEFBQcDATAPBgNVHRMBAf8EBTADAQH/MCkGA1UdDgQi\nBCA0ykqycldbQp8CkW3K5PVAFHFv8eWws+txkUSJdCxfITAKBggqhkjOPQQDAgNI\nADBFAiEAnqMnU5bJkvBaIuNMniciK31WFRH8poiuigXSaUZTATwCIG2gy4ObJ4Cf\npNLwP9nsXK6Txyw/xaht3FphXyuuAkBq\n-----END CERTIFICATE-----\n"
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICVzCCAf2gAwIBAgIQb6/lu/hjB5hJgXIpqgI1kTAKBggqhkjOPQQDAjB2MQsw\nCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNU2FuIEZy\nYW5jaXNjbzEZMBcGA1UEChMQb3JnMi5leGFtcGxlLmNvbTEfMB0GA1UEAxMWdGxz\nY2Eub3JnMi5leGFtcGxlLmNvbTAeFw0yMDA4MjkwNTMxMDBaFw0zMDA4MjcwNTMx\nMDBaMHYxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQH\nEw1TYW4gRnJhbmNpc2NvMRkwFwYDVQQKExBvcmcyLmV4YW1wbGUuY29tMR8wHQYD\nVQQDExZ0bHNjYS5vcmcyLmV4YW1wbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0D\nAQcDQgAE17xXawtHw2vKU3RPyhTT13XvZRkyVP8PoVSL14q04oj391gityYaIj+q\nX/Hmxxjgb1CxjjhknXKbSZG1vi8DmKNtMGswDgYDVR0PAQH/BAQDAgGmMB0GA1Ud\nJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDATAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCC2XhTLcU9aCNcXM2rADOjPZ3JuZChVM4+ZLOn+pqlB9zAKBggqhkjOPQQD\nAgNIADBFAiB70E6S2M1RCeSemguxPEzH4fFEqK+eVaPpMZ0mX3bhRAIhAKYk6hgu\nu54m9CrBgEc6ckg6I/EUmfNEWAiwlLC2/A73\n-----END CERTIFICATE-----\n"
             },
             "grpcOptions": {
-                "ssl-target-name-override": "peer1.org2.trafik.com",
-                "hostnameOverride": "peer1.org2.trafik.com"
+                "ssl-target-name-override": "peer1.org2.example.com",
+                "hostnameOverride": "peer1.org2.example.com"
             }
         }
 
 	
     },
     "certificateAuthorities": {
-        "ca.org2.trafik.com": {
+        "ca.org2.example.com": {
             "url": "https://localhost:8054",
-            "caName": "ca.org2.trafik.com",
+            "caName": "ca.org2.example.com",
             "tlsCACerts": {
-                "pem": "-----BEGIN CERTIFICATE-----\nMIICTTCCAfOgAwIBAgIQYb5XPp2Akkz3jmxGGII9xzAKBggqhkjOPQQDAjBxMQsw\nCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNU2FuIEZy\nYW5jaXNjbzEYMBYGA1UEChMPb3JnMi50cmFmaWsuY29tMRswGQYDVQQDExJjYS5v\ncmcyLnRyYWZpay5jb20wHhcNMjUwMTIxMjAxNTAwWhcNMzUwMTE5MjAxNTAwWjBx\nMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNU2Fu\nIEZyYW5jaXNjbzEYMBYGA1UEChMPb3JnMi50cmFmaWsuY29tMRswGQYDVQQDExJj\nYS5vcmcyLnRyYWZpay5jb20wWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAATxfwlv\nOcoTzVzy1TD9kkwt3ybNh5fXi4kSG1OQGa+SEfpOjB57dcLc3cypmwm5Y1grS/Xi\nap0k6GhRMhQRl04no20wazAOBgNVHQ8BAf8EBAMCAaYwHQYDVR0lBBYwFAYIKwYB\nBQUHAwIGCCsGAQUFBwMBMA8GA1UdEwEB/wQFMAMBAf8wKQYDVR0OBCIEIAtTkRI9\nafSK1su3Z5C0VzhsTWuu0A5bIjz13IXGLx4lMAoGCCqGSM49BAMCA0gAMEUCIH9K\nhsYnk7tY5FkR9BWjAhGK0dCmFrIFiGNwCjJX82iRAiEAqeGAr/dm1ua+WNyeNAdL\nW90THPL1UPSdMAMBVXpvzdQ=\n-----END CERTIFICATE-----\n"
+                "pem": "-----BEGIN CERTIFICATE-----\nMIICVzCCAf2gAwIBAgIQb6/lu/hjB5hJgXIpqgI1kTAKBggqhkjOPQQDAjB2MQsw\nCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNU2FuIEZy\nYW5jaXNjbzEZMBcGA1UEChMQb3JnMi5leGFtcGxlLmNvbTEfMB0GA1UEAxMWdGxz\nY2Eub3JnMi5leGFtcGxlLmNvbTAeFw0yMDA4MjkwNTMxMDBaFw0zMDA4MjcwNTMx\nMDBaMHYxCzAJBgNVBAYTAlVTMRMwEQYDVQQIEwpDYWxpZm9ybmlhMRYwFAYDVQQH\nEw1TYW4gRnJhbmNpc2NvMRkwFwYDVQQKExBvcmcyLmV4YW1wbGUuY29tMR8wHQYD\nVQQDExZ0bHNjYS5vcmcyLmV4YW1wbGUuY29tMFkwEwYHKoZIzj0CAQYIKoZIzj0D\nAQcDQgAE17xXawtHw2vKU3RPyhTT13XvZRkyVP8PoVSL14q04oj391gityYaIj+q\nX/Hmxxjgb1CxjjhknXKbSZG1vi8DmKNtMGswDgYDVR0PAQH/BAQDAgGmMB0GA1Ud\nJQQWMBQGCCsGAQUFBwMCBggrBgEFBQcDATAPBgNVHRMBAf8EBTADAQH/MCkGA1Ud\nDgQiBCC2XhTLcU9aCNcXM2rADOjPZ3JuZChVM4+ZLOn+pqlB9zAKBggqhkjOPQQD\nAgNIADBFAiB70E6S2M1RCeSemguxPEzH4fFEqK+eVaPpMZ0mX3bhRAIhAKYk6hgu\nu54m9CrBgEc6ckg6I/EUmfNEWAiwlLC2/A73\n-----END CERTIFICATE-----\n"
             },
             "httpOptions": {
                 "verify": false

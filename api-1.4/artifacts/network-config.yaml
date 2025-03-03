@@ -5,52 +5,28 @@ version: "1.0"
 channels:
   mychannel:
     orderers:
-      - orderer.orderer.com
+      - orderer.example.com
 
     peers:
-      peer0.org1.sigorta.com:
+      peer0.org1.example.com:
         endorsingPeer: true
         chaincodeQuery: true
         ledgerQuery: true
         eventSource: true
 
-      peer1.org1.sigorta.com:
+      peer1.org1.example.com:
         endorsingPeer: true
         chaincodeQuery: true
         ledgerQuery: true
         eventSource: true
 
-      peer0.org2.trafik.com:
+      peer0.org2.example.com:
         endorsingPeer: true
         chaincodeQuery: true
         ledgerQuery: true
         eventSource: true
 
-      peer1.org2.trafik.com:
-        endorsingPeer: true
-        chaincodeQuery: true
-        ledgerQuery: true
-        eventSource: true
-
-      peer0.org3.user.com:
-        endorsingPeer: true
-        chaincodeQuery: true
-        ledgerQuery: true
-        eventSource: true
-
-      peer1.org3.user.com:
-        endorsingPeer: true
-        chaincodeQuery: true
-        ledgerQuery: true
-        eventSource: true
-
-      peer0.org4.user.com:
-        endorsingPeer: true
-        chaincodeQuery: true
-        ledgerQuery: true
-        eventSource: true
-
-      peer1.org4.user.com:
+      peer1.org2.example.com:
         endorsingPeer: true
         chaincodeQuery: true
         ledgerQuery: true
@@ -64,203 +40,116 @@ organizations:
     mspid: Org1MSP
 
     peers:
-      - peer0.org1.sigorta.com
-      - peer1.org1.sigorta.com
+      - peer0.org1.example.com
+      - peer1.org1.example.com
 
     certificateAuthorities:
-      - ca.org1.sigorta.com
+      - ca.org1.example.com
 
     adminPrivateKey:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.sigorta.com/users/Admin@org1.sigorta.com/msp/keystore/priv_sk
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/keystore/priv_sk
     signedCert:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.sigorta.com/users/Admin@org1.sigorta.com/msp/signcerts/Admin@org1.sigorta.com-cert.pem
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/signcerts/Admin@org1.example.com-cert.pem
 
   Org2:
     mspid: Org2MSP
 
     peers:
-      - peer0.org2.trafik.com
-      - peer1.org2.trafik.com
+      - peer0.org2.example.com
+      - peer1.org2.example.com
 
     certificateAuthorities:
-      - ca.org2.trafik.com
+      - ca.org2.example.com
 
     adminPrivateKey:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.trafik.com/users/Admin@org2.trafik.com/msp/keystore/priv_sk
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/keystore/priv_sk
     signedCert:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.trafik.com/users/Admin@org2.trafik.com/msp/signcerts/Admin@org2.trafik.com-cert.pem
-
-  Org3:
-    mspid: Org3MSP
-
-    peers:
-      - peer0.org3.user.com
-      - peer1.org3.user.com
-
-    certificateAuthorities:
-      - ca.org2.trafik.com
-
-    adminPrivateKey:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org3.user.com/users/Admin@org3.user.com/msp/keystore/priv_sk
-    signedCert:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org3.user.com/users/Admin@org3.user.com/msp/signcerts/Admin@org3.user.com-cert.pem
-
-  Org4:
-    mspid: Org4MSP
-
-    peers:
-      - peer0.org4.user.com
-      - peer1.org4.user.com
-
-    certificateAuthorities:
-      - ca.org4.user.com
-
-    adminPrivateKey:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org4.user.com/users/Admin@org4.user.com/msp/keystore/priv_sk
-    signedCert:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org4.user.com/users/Admin@org4.user.com/msp/signcerts/Admin@org4.user.com-cert.pem
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/signcerts/Admin@org2.example.com-cert.pem
 
 orderers:
-  orderer.orderer.com:
+  orderer.example.com:
     url: grpcs://localhost:7050
     grpcOptions:
-      ssl-target-name-override: orderer.orderer.com
+      ssl-target-name-override: orderer.example.com
     tlsCACerts:
-      path: ../artifacts/channel/crypto-config/ordererOrganizations/orderer.com/orderers/orderer.orderer.com/tls/ca.crt
+      path: ../artifacts/channel/crypto-config/ordererOrganizations/example.com/orderers/orderer.example.com/tls/ca.crt
 
-  # orderer2.orderer.com:
-  #   url: grpcs://localhost:8050
-  #   grpcOptions:
-  #     ssl-target-name-override: orderer2.orderer.com
-  #   tlsCACerts:
-  #     path: ../artifacts/channel/crypto-config/ordererOrganizations/orderer.com/orderers/orderer2.orderer.com/tls/ca.crt
+  orderer2.example.com:
+    url: grpcs://localhost:8050
+    grpcOptions:
+      ssl-target-name-override: orderer2.example.com
+    tlsCACerts:
+      path: ../artifacts/channel/crypto-config/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/ca.crt
 
-  # orderer3.orderer.com:
-  #   url: grpcs://localhost:9050
-  #   grpcOptions:
-  #     ssl-target-name-override: orderer3.orderer.com
-  #   tlsCACerts:
-  #     path: ../artifacts/channel/crypto-config/ordererOrganizations/orderer.com/orderers/orderer3.orderer.com/tls/ca.crt
+  orderer3.example.com:
+    url: grpcs://localhost:9050
+    grpcOptions:
+      ssl-target-name-override: orderer3.example.com
+    tlsCACerts:
+      path: ../artifacts/channel/crypto-config/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/ca.crt
 
 #
 # List of peers to send various requests to, including endorsement, query
 # and event listener registration.
 #
 peers:
-  peer0.org1.sigorta.com:
+  peer0.org1.example.com:
     url: grpcs://localhost:7051
 
     grpcOptions:
-      ssl-target-name-override: peer0.org1.sigorta.com
+      ssl-target-name-override: peer0.org1.example.com
     tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.sigorta.com/peers/peer0.org1.sigorta.com/tls/ca.crt
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt
 
-  peer1.org1.sigorta.com:
+  peer1.org1.example.com:
     url: grpcs://localhost:8051
 
     grpcOptions:
-      ssl-target-name-override: peer1.org1.sigorta.com
+      ssl-target-name-override: peer1.org1.example.com
     tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.sigorta.com/peers/peer1.org1.sigorta.com/tls/ca.crt
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.example.com/peers/peer1.org1.example.com/tls/ca.crt
 
-  peer0.org2.trafik.com:
+  peer0.org2.example.com:
     url: grpcs://localhost:9051
 
     grpcOptions:
-      ssl-target-name-override: peer0.org2.trafik.com
+      ssl-target-name-override: peer0.org2.example.com
     tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.trafik.com/peers/peer0.org2.trafik.com/tls/ca.crt
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt
 
-  peer1.org2.trafik.com:
+  peer1.org2.example.com:
     url: grpcs://localhost:10051
 
     grpcOptions:
-      ssl-target-name-override: peer1.org2.trafik.com
+      ssl-target-name-override: peer1.org2.example.com
     tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.trafik.com/peers/peer1.org2.trafik.com/tls/ca.crt
-
-  peer0.org3.user.com:
-    url: grpcs://localhost:11051
-
-    grpcOptions:
-      ssl-target-name-override: peer0.org3.user.com
-    tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org3.user.com/peers/peer0.org3.user.com/tls/ca.crt
-
-  peer1.org3.sigorta.com:
-    url: grpcs://localhost:12051
-
-    grpcOptions:
-      ssl-target-name-override: peer1.org3.user.com
-    tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org3.user.com/peers/peer1.org3.user.com/tls/ca.crt
-
-  peer0.org4.sigorta.com:
-    url: grpcs://localhost:13051
-
-    grpcOptions:
-      ssl-target-name-override: peer0.org4.user.com
-    tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org4.user.com/peers/peer0.org4.user.com/tls/ca.crt
-
-  peer1.org4.sigorta.com:
-    url: grpcs://localhost:14051
-
-    grpcOptions:
-      ssl-target-name-override: peer1.org4.user.com
-    tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org4.user.com/peers/peer1.org4.user.com/tls/ca.crt
-
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.example.com/peers/peer1.org2.example.com/tls/ca.crt
 #
 # Fabric-CA is a special kind of Certificate Authority provided by Hyperledger Fabric which allows
 # certificate management to be done via REST APIs. Application may choose to use a standard
 # Certificate Authority instead of Fabric-CA, in which case this section would not be specified.
 #
 certificateAuthorities:
-  ca.org1.sigorta.com:
+  ca.org1.example.com:
     url: https://localhost:7054
     httpOptions:
       verify: false
     tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.sigorta.com/ca/ca.org1.sigorta.com-cert.pem
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org1.example.com/ca/ca.org1.example.com-cert.pem
 
     registrar:
       - enrollId: admin
         enrollSecret: adminpw
-    caName: ca.org1.sigorta.com
+    caName: ca.org1.example.com
 
-  ca.org2.trafik.com:
+  ca.org2.example.com:
     url: https://localhost:8054
     httpOptions:
       verify: false
     tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.trafik.com/ca/ca.org2.trafik.com-cert.pem
+      path: ../artifacts/channel/crypto-config/peerOrganizations/org2.example.com/ca/ca.org2.example.com-cert.pem
 
     registrar:
       - enrollId: admin
         enrollSecret: adminpw
-    caName: ca.org2.trafik.com
-
-  ca.org3.user.com:
-    url: https://localhost:9054
-    httpOptions:
-      verify: false
-    tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org3.user.com/ca/ca.org3.user.com-cert.pem
-
-    registrar:
-      - enrollId: admin
-        enrollSecret: adminpw
-    caName: ca.org3.user.com
-
-  ca.org4.user.com:
-    url: https://localhost:10054
-    httpOptions:
-      verify: false
-    tlsCACerts:
-      path: ../artifacts/channel/crypto-config/peerOrganizations/org4.user.com/ca/ca.org4.user.com-cert.pem
-
-    registrar:
-      - enrollId: admin
-        enrollSecret: adminpw
-    caName: ca.org4.user.com
+    caName: ca.org2.example.com

@@ -1,2 +1,2 @@
 Installed chaincodes on peer:
-Package ID: vehiclecc_1:598b9c261c148e31a7edbbffdf695ec47ab119e54dd7e0f1e5a4a4dacdd81d1d, Label: vehiclecc_1
+Package ID: fabcar_1:d20c0c54cf09deb1e8977ec169a50527b73f0f8a66fe8837fa7a692803ec7284, Label: fabcar_1

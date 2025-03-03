@@ -4,7 +4,7 @@ OrdererOrgs:
   # Orderer
   # ---------------------------------------------------------------------------
   - Name: Orderer
-    Domain: orderer.com
+    Domain: example.com
     EnableNodeOUs: true
 
     # ---------------------------------------------------------------------------
@@ -15,14 +15,14 @@ OrdererOrgs:
         SANS:
             - "localhost"
             - "127.0.0.1"
-      #- Hostname: orderer2
-      #  SANS:
-      #    - "localhost"
-      #    - "127.0.0.1"
-      #- Hostname: orderer3
-      #  SANS:
-      #      - "localhost"
-      #      - "127.0.0.1"
+      - Hostname: orderer2
+        SANS:
+          - "localhost"
+          - "127.0.0.1"
+      - Hostname: orderer3
+        SANS:
+            - "localhost"
+            - "127.0.0.1"
 
 # ---------------------------------------------------------------------------
 # "PeerOrgs" - Definition of organizations managing peer nodes
@@ -31,8 +31,8 @@ PeerOrgs:
   # ---------------------------------------------------------------------------
   # Org1
   # ---------------------------------------------------------------------------
-  - Name: Sigorta
-    Domain: org1.sigorta.com
+  - Name: Org1
+    Domain: org1.example.com
     EnableNodeOUs: true
 
     Template:
@@ -45,36 +45,8 @@ PeerOrgs:
     Users:
       Count: 1
 
-  - Name: Trafik
-    Domain: org2.trafik.com
-    EnableNodeOUs: true
-
-    Template:
-      Count: 2
-      # Start: 5
-      # Hostname: {{.Prefix}}{{.Index}} # default
-      SANS:
-        - "localhost"
-
-    Users:
-      Count: 1
-
-  - Name: user_1
-    Domain: org3.user.com
-    EnableNodeOUs: true
-
-    Template:
-      Count: 2
-      # Start: 5
-      # Hostname: {{.Prefix}}{{.Index}} # default
-      SANS:
-        - "localhost"
-
-    Users:
-      Count: 1
-
-  - Name: user_2
-    Domain: org4.user.com
+  - Name: Org2
+    Domain: org2.example.com
     EnableNodeOUs: true
 
     Template:

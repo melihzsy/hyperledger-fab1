@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"log"
 	"strconv"
 	"time"
 
@@ -21,48 +20,15 @@ type SmartContract struct {
 
 // Car :  Define the car structure, with 4 properties.  Structure tags are used by encoding/json library
 type Car struct {
-	Make               string `json:"make"`
-	Model              string `json:"model"`
-	Colour             string `json:"colour"`
-	Owner              string `json:"owner"`
-	ProductionYear     int    `json:"prouction_year"`
-	VehicleId          string `json:"vehicle_id"`
-	BodyType           string `json:"body_type"`
-	FuelType           string `json:"fuel_type"`
-	EngineCapacity     int    `json:"engine_capacity"`
-	Transmission       string `json:"transmission"`
-	LicensePlate       string `json:"license_plate"`
-	RegistrationDate   string `json:"registration_date"`
-	PolicyNumber       string `json:"policy_number"`
-	Provider           string `json:"provider"`
-	CoverageType       string `json:"coverage_type"`
-	StartDate          string `json:"start_date"`
-	EndDate            string `json:"end_date"`
-	LastInspectDate    string `json:"last_inspection_date"`
-	NextInspectDate    string `json:"next_inspection_date"`
-	InspectStatus      string `json:"inspection_status"`
-	GPS                bool   `json:"gps"`
-	Sunroof            bool   `json:"sunroof"`
-	LastServiceDate    string `json:"last_service_date"`
-	ServiceCenter      string `json:"service_center"`
-	UpcomingServiceDue string `json:"upcoming_service_due"`
-	ServiceNotes       string `json:"service_notes"`
+	Make   string `json:"make"`
+	Model  string `json:"model"`
+	Colour string `json:"colour"`
+	Owner  string `json:"owner"`
 }
 
 type carPrivateDetails struct {
-	Owner         string `json:"owner"`
-	Price         string `json:"price"`
-	Address       string `json:"address"`
-	ContactNumber string `json:"contact_number"`
-	Email         string `json:"email"`
-}
-
-func atoi(input string) int {
-	converted, err := strconv.Atoi(input)
-	if err != nil {
-		log.Fatalf("Error converting '%s' to integer: %v", input, err)
-	}
-	return converted
+	Owner string `json:"owner"`
+	Price string `json:"price"`
 }
 
 // Init ;  Method for initializing smart contract
@@ -186,16 +152,16 @@ func (s *SmartContract) test(APIstub shim.ChaincodeStubInterface, args []string)
 
 func (s *SmartContract) initLedger(APIstub shim.ChaincodeStubInterface) sc.Response {
 	cars := []Car{
-		{Make: "Toyota", Model: "Prius", Colour: "blue", Owner: "Tomoko", ProductionYear: 2018, VehicleId: "CAR01", BodyType: "Hatchback", FuelType: "Hybrid", EngineCapacity: 1800, Transmission: "Automatic", LicensePlate: "XYZ123", RegistrationDate: "2018-06-01", PolicyNumber: "1001", Provider: "Toyota Insurance", CoverageType: "Comprehensive", StartDate: "2018-06-01", EndDate: "2023-06-01", LastInspectDate: "2022-06-01", NextInspectDate: "2023-06-01", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2022-12-01", ServiceCenter: "Toyota Service Center", UpcomingServiceDue: "2023-06-01", ServiceNotes: "Brake pads replaced."},
-		{Make: "Ford", Model: "Mustang", Colour: "red", Owner: "Brad", ProductionYear: 2020, VehicleId: "CAR02", BodyType: "Coupe", FuelType: "Gasoline", EngineCapacity: 5000, Transmission: "Manual", LicensePlate: "ABC456", RegistrationDate: "2020-08-15", PolicyNumber: "1002", Provider: "Ford Insurance", CoverageType: "Comprehensive", StartDate: "2020-08-15", EndDate: "2025-08-15", LastInspectDate: "2023-01-15", NextInspectDate: "2024-01-15", InspectStatus: "Pass", GPS: true, Sunroof: true, LastServiceDate: "2023-06-15", ServiceCenter: "Ford Garage", UpcomingServiceDue: "2024-01-15", ServiceNotes: "Engine tuning done."},
-		{Make: "Hyundai", Model: "Tucson", Colour: "green", Owner: "Jin Soo", ProductionYear: 2019, VehicleId: "CAR03", BodyType: "SUV", FuelType: "Diesel", EngineCapacity: 2000, Transmission: "Automatic", LicensePlate: "DEF789", RegistrationDate: "2019-04-20", PolicyNumber: "1003", Provider: "Hyundai Insurance", CoverageType: "Comprehensive", StartDate: "2019-04-20", EndDate: "2024-04-20", LastInspectDate: "2023-04-01", NextInspectDate: "2024-04-01", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2023-03-20", ServiceCenter: "Hyundai Center", UpcomingServiceDue: "2024-03-20", ServiceNotes: "Tyre alignment."},
-		{Make: "Volkswagen", Model: "Passat", Colour: "yellow", Owner: "Max", ProductionYear: 2017, VehicleId: "CAR04", BodyType: "Sedan", FuelType: "Gasoline", EngineCapacity: 1600, Transmission: "Automatic", LicensePlate: "GHI321", RegistrationDate: "2017-09-10", PolicyNumber: "1004", Provider: "Volkswagen Care", CoverageType: "Comprehensive", StartDate: "2017-09-10", EndDate: "2022-09-10", LastInspectDate: "2022-09-01", NextInspectDate: "2023-09-01", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2022-06-10", ServiceCenter: "VW Garage", UpcomingServiceDue: "2023-06-10", ServiceNotes: "Oil change."},
-		{Make: "Tesla", Model: "S", Colour: "black", Owner: "Adriana", ProductionYear: 2022, VehicleId: "CAR05", BodyType: "Sedan", FuelType: "Electric", EngineCapacity: 0, Transmission: "Automatic", LicensePlate: "JKL654", RegistrationDate: "2022-01-01", PolicyNumber: "1005", Provider: "Tesla Insurance", CoverageType: "Comprehensive", StartDate: "2022-01-01", EndDate: "2027-01-01", LastInspectDate: "2022-12-01", NextInspectDate: "2023-12-01", InspectStatus: "Pass", GPS: true, Sunroof: true, LastServiceDate: "2023-01-01", ServiceCenter: "Tesla Service", UpcomingServiceDue: "2024-01-01", ServiceNotes: "Battery inspection done."},
-		{Make: "Peugeot", Model: "205", Colour: "purple", Owner: "Michel", ProductionYear: 2016, VehicleId: "CAR06", BodyType: "Hatchback", FuelType: "Diesel", EngineCapacity: 1400, Transmission: "Manual", LicensePlate: "MNO987", RegistrationDate: "2016-03-25", PolicyNumber: "1006", Provider: "Peugeot Assurance", CoverageType: "Comprehensive", StartDate: "2016-03-25", EndDate: "2021-03-25", LastInspectDate: "2020-12-20", NextInspectDate: "2021-12-20", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2020-12-15", ServiceCenter: "Peugeot Service", UpcomingServiceDue: "2021-12-15", ServiceNotes: "Minor engine repair."},
-		{Make: "Chery", Model: "S22L", Colour: "white", Owner: "Aarav", ProductionYear: 2021, VehicleId: "CAR07", BodyType: "SUV", FuelType: "Gasoline", EngineCapacity: 1800, Transmission: "Automatic", LicensePlate: "PQR159", RegistrationDate: "2021-07-10", PolicyNumber: "1007", Provider: "Chery Care", CoverageType: "Comprehensive", StartDate: "2021-07-10", EndDate: "2026-07-10", LastInspectDate: "2022-07-10", NextInspectDate: "2023-07-10", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2023-07-10", ServiceCenter: "Chery Garage", UpcomingServiceDue: "2024-07-10", ServiceNotes: "Battery replaced."},
-		{Make: "Fiat", Model: "Punto", Colour: "violet", Owner: "Pari", ProductionYear: 2015, VehicleId: "CAR08", BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 1200, Transmission: "Manual", LicensePlate: "STU753", RegistrationDate: "2015-10-05", PolicyNumber: "1008", Provider: "Fiat Insurance", CoverageType: "Comprehensive", StartDate: "2015-10-05", EndDate: "2020-10-05", LastInspectDate: "2019-10-05", NextInspectDate: "2020-10-05", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2020-05-05", ServiceCenter: "Fiat Service", UpcomingServiceDue: "2021-05-05", ServiceNotes: "New tyres added."},
-		{Make: "Tata", Model: "Nano", Colour: "indigo", Owner: "Valeria", ProductionYear: 2014, VehicleId: "CAR09", BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 624, Transmission: "Manual", LicensePlate: "VWX852", RegistrationDate: "2014-08-15", PolicyNumber: "1009", Provider: "Tata Insurance", CoverageType: "Third-Party", StartDate: "2014-08-15", EndDate: "2019-08-15", LastInspectDate: "2018-08-15", NextInspectDate: "2019-08-15", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2019-01-15", ServiceCenter: "Tata Service", UpcomingServiceDue: "2020-01-15", ServiceNotes: "Minor repairs."},
-		{Make: "Holden", Model: "Barina", Colour: "brown", Owner: "Shotaro", ProductionYear: 2013, VehicleId: "CAR10", BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 1400, Transmission: "Manual", LicensePlate: "XYZ951", RegistrationDate: "2013-11-20", PolicyNumber: "1010", Provider: "Holden Care", CoverageType: "Comprehensive", StartDate: "2013-11-20", EndDate: "2018-11-20", LastInspectDate: "2017-11-20", NextInspectDate: "2018-11-20", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2018-06-20", ServiceCenter: "Holden Garage", UpcomingServiceDue: "2019-06-20", ServiceNotes: "Routine check-up."},
+		Car{Make: "Toyota", Model: "Prius", Colour: "blue", Owner: "Tomoko"},
+		Car{Make: "Ford", Model: "Mustang", Colour: "red", Owner: "Brad"},
+		Car{Make: "Hyundai", Model: "Tucson", Colour: "green", Owner: "Jin Soo"},
+		Car{Make: "Volkswagen", Model: "Passat", Colour: "yellow", Owner: "Max"},
+		Car{Make: "Tesla", Model: "S", Colour: "black", Owner: "Adriana"},
+		Car{Make: "Peugeot", Model: "205", Colour: "purple", Owner: "Michel"},
+		Car{Make: "Chery", Model: "S22L", Colour: "white", Owner: "Aarav"},
+		Car{Make: "Fiat", Model: "Punto", Colour: "violet", Owner: "Pari"},
+		Car{Make: "Tata", Model: "Nano", Colour: "indigo", Owner: "Valeria"},
+		Car{Make: "Holden", Model: "Barina", Colour: "brown", Owner: "Shotaro"},
 	}
 
 	i := 0
@@ -210,37 +176,12 @@ func (s *SmartContract) initLedger(APIstub shim.ChaincodeStubInterface) sc.Respo
 
 func (s *SmartContract) createPrivateCar(APIstub shim.ChaincodeStubInterface, args []string) sc.Response {
 	type carTransientInput struct {
-		Make               string `json:"make"`
-		Model              string `json:"model"`
-		Colour             string `json:"colour"`
-		ProductionYear     int    `json:"prouction_year"`
-		VehicleId          string `json:"vehicle_id"`
-		BodyType           string `json:"body_type"`
-		FuelType           string `json:"fuel_type"`
-		EngineCapacity     int    `json:"engine_capacity"`
-		Transmission       string `json:"transmission"`
-		LicensePlate       string `json:"license_plate"`
-		RegistrationDate   string `json:"registration_date"`
-		PolicyNumber       string `json:"policy_number"`
-		Provider           string `json:"provider"`
-		CoverageType       string `json:"coverage_type"`
-		StartDate          string `json:"start_date"`
-		EndDate            string `json:"end_date"`
-		LastInspectDate    string `json:"last_inspection_date"`
-		NextInspectDate    string `json:"next_inspection_date"`
-		InspectStatus      string `json:"inspection_status"`
-		GPS                bool   `json:"gps"`
-		Sunroof            bool   `json:"sunroof"`
-		LastServiceDate    string `json:"last_service_date"`
-		ServiceCenter      string `json:"service_center"`
-		UpcomingServiceDue string `json:"upcoming_service_due"`
-		ServiceNotes       string `json:"service_notes"`
-		Owner              string `json:"owner"`
-		Price              string `json:"price"`
-		Address            string `json:"address"`
-		ContactNumber      string `json:"contact_number"`
-		Email              string `json:"email"`
-		Key                string `json:"key"`
+		Make  string `json:"make"` //the fieldtags are needed to keep case from bouncing around
+		Model string `json:"model"`
+		Color string `json:"color"`
+		Owner string `json:"owner"`
+		Price string `json:"price"`
+		Key   string `json:"key"`
 	}
 	if len(args) != 0 {
 		return shim.Error("1111111----Incorrect number of arguments. Private marble data must be passed in transient map.")
@@ -273,89 +214,23 @@ func (s *SmartContract) createPrivateCar(APIstub shim.ChaincodeStubInterface, ar
 
 	logger.Infof("3333")
 
+	if len(carInput.Key) == 0 {
+		return shim.Error("name field must be a non-empty string")
+	}
 	if len(carInput.Make) == 0 {
 		return shim.Error("color field must be a non-empty string")
 	}
 	if len(carInput.Model) == 0 {
 		return shim.Error("model field must be a non-empty string")
 	}
-	if len(carInput.Colour) == 0 {
+	if len(carInput.Color) == 0 {
 		return shim.Error("color field must be a non-empty string")
-	}
-	if carInput.ProductionYear <= 1950 || carInput.ProductionYear > time.Now().Year() {
-		return shim.Error("ProductionYear must be a valid year later than 1950's.")
-	}
-	if len(carInput.VehicleId) == 0 {
-		return shim.Error("vehicle id field must be a non-empty string")
-	}
-	if len(carInput.BodyType) == 0 {
-		return shim.Error("body type field must be a non-empty string")
-	}
-	if len(carInput.FuelType) == 0 {
-		return shim.Error("color field must be a non-empty string")
-	}
-	if 0 > carInput.EngineCapacity || carInput.EngineCapacity > 5000 {
-		return shim.Error("engine capacity field must be a valid hp powers between 0-5000.")
-	}
-	if len(carInput.Transmission) == 0 {
-		return shim.Error("transmission field must be a non-empty string")
-	}
-	if len(carInput.LicensePlate) == 0 {
-		return shim.Error("license plate field must be a non-empty string")
-	}
-	if len(carInput.RegistrationDate) == 0 {
-		return shim.Error("registration date field must be a non-empty string")
-	}
-	if len(carInput.PolicyNumber) == 0 {
-		return shim.Error("policy number field must be a non-empty string")
-	}
-	if len(carInput.Provider) == 0 {
-		return shim.Error("provider field must be a non-empty string")
-	}
-	if len(carInput.CoverageType) == 0 {
-		return shim.Error("coverage type field must be a non-empty string")
-	}
-	if len(carInput.StartDate) == 0 {
-		return shim.Error("start date field must be a non-empty string")
-	}
-	if len(carInput.EndDate) == 0 {
-		return shim.Error("end date field must be a non-empty string")
-	}
-	if len(carInput.LastInspectDate) == 0 {
-		return shim.Error("last inspect date field must be a non-empty string")
-	}
-	if len(carInput.NextInspectDate) == 0 {
-		return shim.Error("next inspect date field must be a non-empty string")
-	}
-	if len(carInput.InspectStatus) == 0 {
-		return shim.Error("inspect status field must be a non-empty string")
-	}
-	if len(carInput.LastServiceDate) == 0 {
-		return shim.Error("last service date field must be a non-empty string")
-	}
-	if len(carInput.ServiceCenter) == 0 {
-		return shim.Error("service center field must be a non-empty string")
-	}
-	if len(carInput.UpcomingServiceDue) == 0 {
-		return shim.Error("upcoming service due field must be a non-empty string")
 	}
 	if len(carInput.Owner) == 0 {
 		return shim.Error("owner field must be a non-empty string")
 	}
 	if len(carInput.Price) == 0 {
 		return shim.Error("price field must be a non-empty string")
-	}
-	if len(carInput.Address) == 0 {
-		return shim.Error("address field must be a non-empty string")
-	}
-	if len(carInput.ContactNumber) == 0 {
-		return shim.Error("contact number field must be a non-empty string")
-	}
-	if len(carInput.Email) == 0 {
-		return shim.Error("email field must be a non-empty string")
-	}
-	if len(carInput.Key) == 0 {
-		return shim.Error("key field must be a non-empty string")
 	}
 
 	logger.Infof("444444")
@@ -371,7 +246,7 @@ func (s *SmartContract) createPrivateCar(APIstub shim.ChaincodeStubInterface, ar
 
 	logger.Infof("55555")
 
-	var car = Car{Make: carInput.Make, Model: carInput.Model, Colour: carInput.Colour, Owner: carInput.Owner, ProductionYear: carInput.ProductionYear, VehicleId: carInput.VehicleId, BodyType: carInput.BodyType, FuelType: carInput.FuelType, EngineCapacity: carInput.EngineCapacity, Transmission: carInput.Transmission, LicensePlate: carInput.LicensePlate, RegistrationDate: carInput.RegistrationDate, PolicyNumber: carInput.PolicyNumber, Provider: carInput.Provider, CoverageType: carInput.CoverageType, StartDate: carInput.StartDate, EndDate: carInput.EndDate, LastInspectDate: carInput.LastInspectDate, NextInspectDate: carInput.NextInspectDate, InspectStatus: carInput.InspectStatus, GPS: carInput.GPS, Sunroof: carInput.Sunroof, LastServiceDate: carInput.LastServiceDate, ServiceCenter: carInput.ServiceCenter, UpcomingServiceDue: carInput.UpcomingServiceDue, ServiceNotes: carInput.ServiceNotes}
+	var car = Car{Make: carInput.Make, Model: carInput.Model, Colour: carInput.Color, Owner: carInput.Owner}
 
 	carAsBytes, err = json.Marshal(car)
 	if err != nil {
@@ -383,7 +258,7 @@ func (s *SmartContract) createPrivateCar(APIstub shim.ChaincodeStubInterface, ar
 		return shim.Error(err.Error())
 	}
 
-	carPrivateDetails := &carPrivateDetails{Owner: carInput.Owner, Price: carInput.Price, Address: carInput.Address, ContactNumber: carInput.ContactNumber, Email: carInput.Email}
+	carPrivateDetails := &carPrivateDetails{Owner: carInput.Owner, Price: carInput.Price}
 
 	carPrivateDetailsAsBytes, err := json.Marshal(carPrivateDetails)
 	if err != nil {
@@ -403,12 +278,9 @@ func (s *SmartContract) createPrivateCar(APIstub shim.ChaincodeStubInterface, ar
 func (s *SmartContract) updatePrivateData(APIstub shim.ChaincodeStubInterface, args []string) sc.Response {
 
 	type carTransientInput struct {
-		Owner         string `json:"owner"`
-		Price         string `json:"price"`
-		Address       string `json:"address"`
-		ContactNumber string `json:"contact_number"`
-		Email         string `json:"email"`
-		Key           string `json:"key"`
+		Owner string `json:"owner"`
+		Price string `json:"price"`
+		Key   string `json:"key"`
 	}
 	if len(args) != 0 {
 		return shim.Error("1111111----Incorrect number of arguments. Private marble data must be passed in transient map.")
@@ -439,7 +311,7 @@ func (s *SmartContract) updatePrivateData(APIstub shim.ChaincodeStubInterface, a
 		return shim.Error("44444 -Failed to decode JSON of: " + string(carDataAsBytes) + "Error is : " + err.Error())
 	}
 
-	carPrivateDetails := &carPrivateDetails{Owner: carInput.Owner, Price: carInput.Price, Address: carInput.Address, ContactNumber: carInput.ContactNumber, Email: carInput.Email}
+	carPrivateDetails := &carPrivateDetails{Owner: carInput.Owner, Price: carInput.Price}
 
 	carPrivateDetailsAsBytes, err := json.Marshal(carPrivateDetails)
 	if err != nil {
@@ -459,39 +331,11 @@ func (s *SmartContract) updatePrivateData(APIstub shim.ChaincodeStubInterface, a
 
 func (s *SmartContract) createCar(APIstub shim.ChaincodeStubInterface, args []string) sc.Response {
 
-	if len(args) != 27 {
-		return shim.Error("Incorrect number of arguments. Expecting 27!")
+	if len(args) != 5 {
+		return shim.Error("Incorrect number of arguments. Expecting 5")
 	}
 
-	// Initialize the struct
-	var car = Car{
-		Make:               args[1],
-		Model:              args[2],
-		Colour:             args[3],
-		Owner:              args[4],
-		ProductionYear:     atoi(args[5]),
-		VehicleId:          args[6],
-		BodyType:           args[7],
-		FuelType:           args[8],
-		EngineCapacity:     atoi(args[9]),
-		Transmission:       args[10],
-		LicensePlate:       args[11],
-		RegistrationDate:   args[12],
-		PolicyNumber:       args[13],
-		Provider:           args[14],
-		CoverageType:       args[15],
-		StartDate:          args[16],
-		EndDate:            args[17],
-		LastInspectDate:    args[18],
-		NextInspectDate:    args[19],
-		InspectStatus:      args[20],
-		GPS:                args[21] == "true",
-		Sunroof:            args[22] == "true",
-		LastServiceDate:    args[23],
-		ServiceCenter:      args[24],
-		UpcomingServiceDue: args[25],
-		ServiceNotes:       args[26],
-	}
+	var car = Car{Make: args[1], Model: args[2], Colour: args[3], Owner: args[4]}
 
 	carAsBytes, _ := json.Marshal(car)
 	APIstub.PutState(args[0], carAsBytes)
@@ -565,7 +409,7 @@ func (S *SmartContract) queryCarsByOwner(APIstub shim.ChaincodeStubInterface, ar
 func (s *SmartContract) queryAllCars(APIstub shim.ChaincodeStubInterface) sc.Response {
 
 	startKey := "CAR0"
-	endKey := "CAR5000"
+	endKey := "CAR999"
 
 	resultsIterator, err := APIstub.GetStateByRange(startKey, endKey)
 	if err != nil {
@@ -726,38 +570,11 @@ func (t *SmartContract) getHistoryForAsset(stub shim.ChaincodeStubInterface, arg
 
 func (s *SmartContract) createPrivateCarImplicitForOrg1(APIstub shim.ChaincodeStubInterface, args []string) sc.Response {
 
-	if len(args) != 27 {
-		return shim.Error("Incorrect arguments. Expecting 27 arguments")
+	if len(args) != 5 {
+		return shim.Error("Incorrect arguments. Expecting 5 arguments")
 	}
 
-	var car = Car{
-		Make:               args[1],
-		Model:              args[2],
-		Colour:             args[3],
-		Owner:              args[4],
-		ProductionYear:     atoi(args[5]),
-		VehicleId:          args[6],
-		BodyType:           args[7],
-		FuelType:           args[8],
-		EngineCapacity:     atoi(args[9]),
-		Transmission:       args[10],
-		LicensePlate:       args[11],
-		RegistrationDate:   args[12],
-		PolicyNumber:       args[13],
-		Provider:           args[14],
-		CoverageType:       args[15],
-		StartDate:          args[16],
-		EndDate:            args[17],
-		LastInspectDate:    args[18],
-		NextInspectDate:    args[19],
-		InspectStatus:      args[20],
-		GPS:                args[21] == "true",
-		Sunroof:            args[22] == "true",
-		LastServiceDate:    args[23],
-		ServiceCenter:      args[24],
-		UpcomingServiceDue: args[25],
-		ServiceNotes:       args[26],
-	}
+	var car = Car{Make: args[1], Model: args[2], Colour: args[3], Owner: args[4]}
 
 	carAsBytes, _ := json.Marshal(car)
 	// APIstub.PutState(args[0], carAsBytes)
@@ -771,8 +588,8 @@ func (s *SmartContract) createPrivateCarImplicitForOrg1(APIstub shim.ChaincodeSt
 
 func (s *SmartContract) createPrivateCarImplicitForOrg2(APIstub shim.ChaincodeStubInterface, args []string) sc.Response {
 
-	if len(args) != 27 {
-		return shim.Error("Incorrect arguments. Expecting 27 arguments")
+	if len(args) != 5 {
+		return shim.Error("Incorrect arguments. Expecting 5 arguments")
 	}
 
 	var car = Car{Make: args[1], Model: args[2], Colour: args[3], Owner: args[4]}
