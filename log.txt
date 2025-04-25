@@ -1,2 +1,6 @@
 Installed chaincodes on peer:
-Package ID: fabcar_1:d20c0c54cf09deb1e8977ec169a50527b73f0f8a66fe8837fa7a692803ec7284, Label: fabcar_1
+Package ID: fabcar_3:b09fcfcc5203ac3155da5d32e2841728350e230bf95823ec7df1f2d5e39bf64e, Label: fabcar_3
+Package ID: fabcar_4:f08d023c97a688d9d60e44757ef5dafe02d16665dc9eb21c50c96159098f8aaf, Label: fabcar_4
+Package ID: fabcar_5:b6846f2d7649d1ecbb909546c5b0df2f0740a11540d3522511e49533ba532d7c, Label: fabcar_5
+Package ID: fabcar_1:533e3fbd58655fd1396f9e0f632416ac9565521feb6e8ada429c377d4be03fb8, Label: fabcar_1
+Package ID: fabcar_2:57eaf217829437fb1414372c1c4005b068cf8446ffc9b6aec9c6392e5b836476, Label: fabcar_2

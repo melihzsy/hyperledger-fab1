@@ -8,6 +8,43 @@ export PRIVATE_DATA_CONFIG=${PWD}/artifacts/private-data/collections_config.json
 
 export CHANNEL_NAME=mychannel
 
+export CAR=$(echo -n '{
+  "key":"1111",
+  "make":"Tesla",
+  "model":"Tesla A1",
+  "color":"White",
+  "owner":"pavan",
+  "production_year":2022,
+  "vehicle_id":"CAR11",
+  "door_number":4,
+  "body_type":"Sedan",
+  "fuel_type":"Electric",
+  "engine_capacity":0,
+  "transmission":"Automatic",
+  "license_plate":"TESLA123",
+  "registration_date":"2022-01-01",
+  "policy_number":"2001",
+  "provider":"Tesla Insurance",
+  "coverage_type":"Comprehensive",
+  "start_date":"2022-01-01",
+  "end_date":"2027-01-01",
+  "last_inspection_date":"2022-12-01",
+  "next_inspection_date":"2023-12-01",
+  "inspection_status":"Pass",
+  "gps":true,
+  "sunroof":true,
+  "last_service_date":"2023-01-01",
+  "service_center":"Tesla Service",
+  "upcoming_service_due":"2024-01-01",
+  "service_notes":"Battery inspection done.",
+  "price":"10000",
+  "address":"123 Electric Ave",
+  "contact_number":"555-1234",
+  "email":"owner@example.com"
+}' | base64 | tr -d \\n)
+
+
+
 setGlobalsForOrderer() {
     export CORE_PEER_LOCALMSPID="OrdererMSP"
     export CORE_PEER_TLS_ROOTCERT_FILE=${PWD}/artifacts/channel/crypto-config/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem
@@ -58,7 +95,7 @@ presetup() {
 
 CHANNEL_NAME="mychannel"
 CC_RUNTIME_LANGUAGE="golang"
-VERSION="1"
+VERSION="5" 
 CC_SRC_PATH="./artifacts/src/github.com/fabcar/go"
 CC_NAME="fabcar"
 
@@ -251,7 +288,40 @@ chaincodeInvoke() {
         -c '{"function": "initLedger","Args":[]}'
 
     ## Add private data
-    export CAR=$(echo -n "{\"key\":\"1111\", \"make\":\"Tesla\",\"model\":\"Tesla A1\",\"color\":\"White\",\"owner\":\"pavan\",\"price\":\"10000\"}" | base64 | tr -d \\n)
+    export CAR=$(echo -n '{
+    "key":"1111",
+    "make":"Tesla",
+    "model":"Tesla A1",
+    "color":"White",
+    "owner":"pavan",
+    "production_year":2022,
+    "vehicle_id":"CAR11",
+    "door_number":4,
+    "body_type":"Sedan",
+    "fuel_type":"Electric",
+    "engine_capacity":0,
+    "transmission":"Automatic",
+    "license_plate":"TESLA123",
+    "registration_date":"2022-01-01",
+    "policy_number":"2001",
+    "provider":"Tesla Insurance",
+    "coverage_type":"Comprehensive",
+    "start_date":"2022-01-01",
+    "end_date":"2027-01-01",
+    "last_inspection_date":"2022-12-01",
+    "next_inspection_date":"2023-12-01",
+    "inspection_status":"Pass",
+    "gps":true,
+    "sunroof":true,
+    "last_service_date":"2023-01-01",
+    "service_center":"Tesla Service",
+    "upcoming_service_due":"2024-01-01",
+    "service_notes":"Battery inspection done.",
+    "price":"10000",
+    "address":"123 Electric Ave",
+    "contact_number":"555-1234",
+    "email":"owner@example.com"
+    }' | base64 | tr -d \\n)
     peer chaincode invoke -o localhost:7050 \
         --ordererTLSHostnameOverride orderer.example.com \
         --tls $CORE_PEER_TLS_ENABLED \
@@ -269,10 +339,10 @@ chaincodeQuery() {
     setGlobalsForPeer0Org2
 
     # Query all cars
-    # peer chaincode query -C $CHANNEL_NAME -n ${CC_NAME} -c '{"Args":["queryAllCars"]}'
+    peer chaincode query -C $CHANNEL_NAME -n ${CC_NAME} -c '{"Args":["queryAllCars"]}'
 
     # Query Car by Id
-    peer chaincode query -C $CHANNEL_NAME -n ${CC_NAME} -c '{"function": "queryCar","Args":["CAR0"]}'
+    #peer chaincode query -C $CHANNEL_NAME -n ${CC_NAME} -c '{"function": "queryCar","Args":["CAR0"]}'
     #'{"Args":["GetSampleData","Key1"]}'
 
     # Query Private Car by Id
@@ -287,16 +357,16 @@ chaincodeQuery() {
 # presetup
 
 # packageChaincode
-installChaincode
-queryInstalled
-approveForMyOrg1
-checkCommitReadyness
-approveForMyOrg2
-checkCommitReadyness
-commitChaincodeDefination
-queryCommitted
-chaincodeInvokeInit
-sleep 5
-chaincodeInvoke
-sleep 3
+# installChaincode
+# queryInstalled
+# approveForMyOrg1
+# checkCommitReadyness
+# approveForMyOrg2
+# checkCommitReadyness
+# commitChaincodeDefination
+# queryCommitted
+# chaincodeInvokeInit
+# sleep 5
+# chaincodeInvoke
+# sleep 3
 chaincodeQuery
