@@ -15,6 +15,11 @@ import (
 	"github.com/hyperledger/fabric-chaincode-go/pkg/cid"
 )
 
+// Roles
+// Role (1) : Individual car owners.
+// Role (2) : Insurance companies.
+// Role (3) : Authority who can access all the data.
+
 // SmartContract Define the Smart Contract structure
 type SmartContract struct {
 }
@@ -24,7 +29,7 @@ type Car struct {
 	Make               string `json:"make"`
 	Model              string `json:"model"`
 	Color              string `json:"color"`
-	Owner              string `json:"owner"`
+	OwnerID            string `json:"owner"`
 	ProductionYear     int    `json:"production_year"`
 	VehicleId          string `json:"vehicle_id"`
 	DoorNumber         int    `json:"door_number"`
@@ -187,16 +192,16 @@ func (s *SmartContract) test(APIstub shim.ChaincodeStubInterface, args []string)
 
 func (s *SmartContract) initLedger(APIstub shim.ChaincodeStubInterface) sc.Response {
 	cars := []Car{
-		{Make: "Toyota", Model: "Prius", Color: "blue", Owner: "Tomoko", ProductionYear: 2018, VehicleId: "CAR01", DoorNumber: 5, BodyType: "Hatchback", FuelType: "Hybrid", EngineCapacity: 1800, Transmission: "Automatic", LicensePlate: "XYZ123", RegistrationDate: "2018-06-01", PolicyNumber: "1001", Provider: "Toyota Insurance", CoverageType: "Comprehensive", StartDate: "2018-06-01", EndDate: "2023-06-01", LastInspectDate: "2022-06-01", NextInspectDate: "2023-06-01", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2022-12-01", ServiceCenter: "Toyota Service Center", UpcomingServiceDue: "2023-06-01", ServiceNotes: "Brake pads replaced."},
-		{Make: "Ford", Model: "Mustang", Color: "red", Owner: "Brad", ProductionYear: 2020, VehicleId: "CAR02", DoorNumber: 4, BodyType: "Coupe", FuelType: "Gasoline", EngineCapacity: 5000, Transmission: "Manual", LicensePlate: "ABC456", RegistrationDate: "2020-08-15", PolicyNumber: "1002", Provider: "Ford Insurance", CoverageType: "Comprehensive", StartDate: "2020-08-15", EndDate: "2025-08-15", LastInspectDate: "2023-01-15", NextInspectDate: "2024-01-15", InspectStatus: "Pass", GPS: true, Sunroof: true, LastServiceDate: "2023-06-15", ServiceCenter: "Ford Garage", UpcomingServiceDue: "2024-01-15", ServiceNotes: "Engine tuning done."},
-		{Make: "Hyundai", Model: "Tucson", Color: "green", Owner: "Jin Soo", ProductionYear: 2019, VehicleId: "CAR03", DoorNumber: 3, BodyType: "SUV", FuelType: "Diesel", EngineCapacity: 2000, Transmission: "Automatic", LicensePlate: "DEF789", RegistrationDate: "2019-04-20", PolicyNumber: "1003", Provider: "Hyundai Insurance", CoverageType: "Comprehensive", StartDate: "2019-04-20", EndDate: "2024-04-20", LastInspectDate: "2023-04-01", NextInspectDate: "2024-04-01", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2023-03-20", ServiceCenter: "Hyundai Center", UpcomingServiceDue: "2024-03-20", ServiceNotes: "Tyre alignment."},
-		{Make: "Volkswagen", Model: "Passat", Color: "yellow", Owner: "Max", ProductionYear: 2017, VehicleId: "CAR04", DoorNumber: 5, BodyType: "Sedan", FuelType: "Gasoline", EngineCapacity: 1600, Transmission: "Automatic", LicensePlate: "GHI321", RegistrationDate: "2017-09-10", PolicyNumber: "1004", Provider: "Volkswagen Care", CoverageType: "Comprehensive", StartDate: "2017-09-10", EndDate: "2022-09-10", LastInspectDate: "2022-09-01", NextInspectDate: "2023-09-01", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2022-06-10", ServiceCenter: "VW Garage", UpcomingServiceDue: "2023-06-10", ServiceNotes: "Oil change."},
-		{Make: "Tesla", Model: "S", Color: "black", Owner: "Adriana", ProductionYear: 2022, VehicleId: "CAR05", DoorNumber: 3, BodyType: "Sedan", FuelType: "Electric", EngineCapacity: 0, Transmission: "Automatic", LicensePlate: "JKL654", RegistrationDate: "2022-01-01", PolicyNumber: "1005", Provider: "Tesla Insurance", CoverageType: "Comprehensive", StartDate: "2022-01-01", EndDate: "2027-01-01", LastInspectDate: "2022-12-01", NextInspectDate: "2023-12-01", InspectStatus: "Pass", GPS: true, Sunroof: true, LastServiceDate: "2023-01-01", ServiceCenter: "Tesla Service", UpcomingServiceDue: "2024-01-01", ServiceNotes: "Battery inspection done."},
-		{Make: "Peugeot", Model: "205", Color: "purple", Owner: "Michel", ProductionYear: 2016, VehicleId: "CAR06", DoorNumber: 7, BodyType: "Hatchback", FuelType: "Diesel", EngineCapacity: 1400, Transmission: "Manual", LicensePlate: "MNO987", RegistrationDate: "2016-03-25", PolicyNumber: "1006", Provider: "Peugeot Assurance", CoverageType: "Comprehensive", StartDate: "2016-03-25", EndDate: "2021-03-25", LastInspectDate: "2020-12-20", NextInspectDate: "2021-12-20", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2020-12-15", ServiceCenter: "Peugeot Service", UpcomingServiceDue: "2021-12-15", ServiceNotes: "Minor engine repair."},
-		{Make: "Chery", Model: "S22L", Color: "white", Owner: "Aarav", ProductionYear: 2021, VehicleId: "CAR07", DoorNumber: 4, BodyType: "SUV", FuelType: "Gasoline", EngineCapacity: 1800, Transmission: "Automatic", LicensePlate: "PQR159", RegistrationDate: "2021-07-10", PolicyNumber: "1007", Provider: "Chery Care", CoverageType: "Comprehensive", StartDate: "2021-07-10", EndDate: "2026-07-10", LastInspectDate: "2022-07-10", NextInspectDate: "2023-07-10", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2023-07-10", ServiceCenter: "Chery Garage", UpcomingServiceDue: "2024-07-10", ServiceNotes: "Battery replaced."},
-		{Make: "Fiat", Model: "Punto", Color: "violet", Owner: "Pari", ProductionYear: 2015, VehicleId: "CAR08", DoorNumber: 5, BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 1200, Transmission: "Manual", LicensePlate: "STU753", RegistrationDate: "2015-10-05", PolicyNumber: "1008", Provider: "Fiat Insurance", CoverageType: "Comprehensive", StartDate: "2015-10-05", EndDate: "2020-10-05", LastInspectDate: "2019-10-05", NextInspectDate: "2020-10-05", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2020-05-05", ServiceCenter: "Fiat Service", UpcomingServiceDue: "2021-05-05", ServiceNotes: "New tyres added."},
-		{Make: "Tata", Model: "Nano", Color: "indigo", Owner: "Valeria", ProductionYear: 2014, VehicleId: "CAR09", DoorNumber: 6, BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 624, Transmission: "Manual", LicensePlate: "VWX852", RegistrationDate: "2014-08-15", PolicyNumber: "1009", Provider: "Tata Insurance", CoverageType: "Third-Party", StartDate: "2014-08-15", EndDate: "2019-08-15", LastInspectDate: "2018-08-15", NextInspectDate: "2019-08-15", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2019-01-15", ServiceCenter: "Tata Service", UpcomingServiceDue: "2020-01-15", ServiceNotes: "Minor repairs."},
-		{Make: "Holden", Model: "Barina", Color: "brown", Owner: "Shotaro", ProductionYear: 2013, VehicleId: "CAR10", DoorNumber: 5, BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 1400, Transmission: "Manual", LicensePlate: "XYZ951", RegistrationDate: "2013-11-20", PolicyNumber: "1010", Provider: "Holden Care", CoverageType: "Comprehensive", StartDate: "2013-11-20", EndDate: "2018-11-20", LastInspectDate: "2017-11-20", NextInspectDate: "2018-11-20", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2018-06-20", ServiceCenter: "Holden Garage", UpcomingServiceDue: "2019-06-20", ServiceNotes: "Routine check-up."},
+		{Make: "Toyota", Model: "Prius", Color: "blue", OwnerID: "Tomoko", ProductionYear: 2018, VehicleId: "CAR01", DoorNumber: 5, BodyType: "Hatchback", FuelType: "Hybrid", EngineCapacity: 1800, Transmission: "Automatic", LicensePlate: "XYZ123", RegistrationDate: "2018-06-01", PolicyNumber: "1001", Provider: "Toyota Insurance", CoverageType: "Comprehensive", StartDate: "2018-06-01", EndDate: "2023-06-01", LastInspectDate: "2022-06-01", NextInspectDate: "2023-06-01", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2022-12-01", ServiceCenter: "Toyota Service Center", UpcomingServiceDue: "2023-06-01", ServiceNotes: "Brake pads replaced."},
+		{Make: "Ford", Model: "Mustang", Color: "red", OwnerID: "Brad", ProductionYear: 2020, VehicleId: "CAR02", DoorNumber: 4, BodyType: "Coupe", FuelType: "Gasoline", EngineCapacity: 5000, Transmission: "Manual", LicensePlate: "ABC456", RegistrationDate: "2020-08-15", PolicyNumber: "1002", Provider: "Ford Insurance", CoverageType: "Comprehensive", StartDate: "2020-08-15", EndDate: "2025-08-15", LastInspectDate: "2023-01-15", NextInspectDate: "2024-01-15", InspectStatus: "Pass", GPS: true, Sunroof: true, LastServiceDate: "2023-06-15", ServiceCenter: "Ford Garage", UpcomingServiceDue: "2024-01-15", ServiceNotes: "Engine tuning done."},
+		{Make: "Hyundai", Model: "Tucson", Color: "green", OwnerID: "Jin Soo", ProductionYear: 2019, VehicleId: "CAR03", DoorNumber: 3, BodyType: "SUV", FuelType: "Diesel", EngineCapacity: 2000, Transmission: "Automatic", LicensePlate: "DEF789", RegistrationDate: "2019-04-20", PolicyNumber: "1003", Provider: "Hyundai Insurance", CoverageType: "Comprehensive", StartDate: "2019-04-20", EndDate: "2024-04-20", LastInspectDate: "2023-04-01", NextInspectDate: "2024-04-01", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2023-03-20", ServiceCenter: "Hyundai Center", UpcomingServiceDue: "2024-03-20", ServiceNotes: "Tyre alignment."},
+		{Make: "Volkswagen", Model: "Passat", Color: "yellow", OwnerID: "Max", ProductionYear: 2017, VehicleId: "CAR04", DoorNumber: 5, BodyType: "Sedan", FuelType: "Gasoline", EngineCapacity: 1600, Transmission: "Automatic", LicensePlate: "GHI321", RegistrationDate: "2017-09-10", PolicyNumber: "1004", Provider: "Volkswagen Care", CoverageType: "Comprehensive", StartDate: "2017-09-10", EndDate: "2022-09-10", LastInspectDate: "2022-09-01", NextInspectDate: "2023-09-01", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2022-06-10", ServiceCenter: "VW Garage", UpcomingServiceDue: "2023-06-10", ServiceNotes: "Oil change."},
+		{Make: "Tesla", Model: "S", Color: "black", OwnerID: "Adriana", ProductionYear: 2022, VehicleId: "CAR05", DoorNumber: 3, BodyType: "Sedan", FuelType: "Electric", EngineCapacity: 0, Transmission: "Automatic", LicensePlate: "JKL654", RegistrationDate: "2022-01-01", PolicyNumber: "1005", Provider: "Tesla Insurance", CoverageType: "Comprehensive", StartDate: "2022-01-01", EndDate: "2027-01-01", LastInspectDate: "2022-12-01", NextInspectDate: "2023-12-01", InspectStatus: "Pass", GPS: true, Sunroof: true, LastServiceDate: "2023-01-01", ServiceCenter: "Tesla Service", UpcomingServiceDue: "2024-01-01", ServiceNotes: "Battery inspection done."},
+		{Make: "Peugeot", Model: "205", Color: "purple", OwnerID: "Michel", ProductionYear: 2016, VehicleId: "CAR06", DoorNumber: 7, BodyType: "Hatchback", FuelType: "Diesel", EngineCapacity: 1400, Transmission: "Manual", LicensePlate: "MNO987", RegistrationDate: "2016-03-25", PolicyNumber: "1006", Provider: "Peugeot Assurance", CoverageType: "Comprehensive", StartDate: "2016-03-25", EndDate: "2021-03-25", LastInspectDate: "2020-12-20", NextInspectDate: "2021-12-20", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2020-12-15", ServiceCenter: "Peugeot Service", UpcomingServiceDue: "2021-12-15", ServiceNotes: "Minor engine repair."},
+		{Make: "Chery", Model: "S22L", Color: "white", OwnerID: "Aarav", ProductionYear: 2021, VehicleId: "CAR07", DoorNumber: 4, BodyType: "SUV", FuelType: "Gasoline", EngineCapacity: 1800, Transmission: "Automatic", LicensePlate: "PQR159", RegistrationDate: "2021-07-10", PolicyNumber: "1007", Provider: "Chery Care", CoverageType: "Comprehensive", StartDate: "2021-07-10", EndDate: "2026-07-10", LastInspectDate: "2022-07-10", NextInspectDate: "2023-07-10", InspectStatus: "Pass", GPS: true, Sunroof: false, LastServiceDate: "2023-07-10", ServiceCenter: "Chery Garage", UpcomingServiceDue: "2024-07-10", ServiceNotes: "Battery replaced."},
+		{Make: "Fiat", Model: "Punto", Color: "violet", OwnerID: "Pari", ProductionYear: 2015, VehicleId: "CAR08", DoorNumber: 5, BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 1200, Transmission: "Manual", LicensePlate: "STU753", RegistrationDate: "2015-10-05", PolicyNumber: "1008", Provider: "Fiat Insurance", CoverageType: "Comprehensive", StartDate: "2015-10-05", EndDate: "2020-10-05", LastInspectDate: "2019-10-05", NextInspectDate: "2020-10-05", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2020-05-05", ServiceCenter: "Fiat Service", UpcomingServiceDue: "2021-05-05", ServiceNotes: "New tyres added."},
+		{Make: "Tata", Model: "Nano", Color: "indigo", OwnerID: "Valeria", ProductionYear: 2014, VehicleId: "CAR09", DoorNumber: 6, BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 624, Transmission: "Manual", LicensePlate: "VWX852", RegistrationDate: "2014-08-15", PolicyNumber: "1009", Provider: "Tata Insurance", CoverageType: "Third-Party", StartDate: "2014-08-15", EndDate: "2019-08-15", LastInspectDate: "2018-08-15", NextInspectDate: "2019-08-15", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2019-01-15", ServiceCenter: "Tata Service", UpcomingServiceDue: "2020-01-15", ServiceNotes: "Minor repairs."},
+		{Make: "Holden", Model: "Barina", Color: "brown", OwnerID: "Shotaro", ProductionYear: 2013, VehicleId: "CAR10", DoorNumber: 5, BodyType: "Hatchback", FuelType: "Gasoline", EngineCapacity: 1400, Transmission: "Manual", LicensePlate: "XYZ951", RegistrationDate: "2013-11-20", PolicyNumber: "1010", Provider: "Holden Care", CoverageType: "Comprehensive", StartDate: "2013-11-20", EndDate: "2018-11-20", LastInspectDate: "2017-11-20", NextInspectDate: "2018-11-20", InspectStatus: "Pass", GPS: false, Sunroof: false, LastServiceDate: "2018-06-20", ServiceCenter: "Holden Garage", UpcomingServiceDue: "2019-06-20", ServiceNotes: "Routine check-up."},
 	}
 
 	i := 0
@@ -376,7 +381,7 @@ func (s *SmartContract) createPrivateCar(APIstub shim.ChaincodeStubInterface, ar
 
 	logger.Infof("55555")
 
-	var car = Car{Make: carInput.Make, Model: carInput.Model, Color: carInput.Color, Owner: carInput.Owner, ProductionYear: carInput.ProductionYear, VehicleId: carInput.VehicleId, DoorNumber: carInput.DoorNumber, BodyType: carInput.BodyType, FuelType: carInput.FuelType, EngineCapacity: carInput.EngineCapacity, Transmission: carInput.Transmission, LicensePlate: carInput.LicensePlate, RegistrationDate: carInput.RegistrationDate, PolicyNumber: carInput.PolicyNumber, Provider: carInput.Provider, CoverageType: carInput.CoverageType, StartDate: carInput.StartDate, EndDate: carInput.EndDate, LastInspectDate: carInput.LastInspectDate, NextInspectDate: carInput.NextInspectDate, InspectStatus: carInput.InspectStatus, GPS: carInput.GPS, Sunroof: carInput.Sunroof, LastServiceDate: carInput.LastServiceDate, ServiceCenter: carInput.ServiceCenter, UpcomingServiceDue: carInput.UpcomingServiceDue, ServiceNotes: carInput.ServiceNotes}
+	var car = Car{Make: carInput.Make, Model: carInput.Model, Color: carInput.Color, OwnerID: carInput.Owner, ProductionYear: carInput.ProductionYear, VehicleId: carInput.VehicleId, DoorNumber: carInput.DoorNumber, BodyType: carInput.BodyType, FuelType: carInput.FuelType, EngineCapacity: carInput.EngineCapacity, Transmission: carInput.Transmission, LicensePlate: carInput.LicensePlate, RegistrationDate: carInput.RegistrationDate, PolicyNumber: carInput.PolicyNumber, Provider: carInput.Provider, CoverageType: carInput.CoverageType, StartDate: carInput.StartDate, EndDate: carInput.EndDate, LastInspectDate: carInput.LastInspectDate, NextInspectDate: carInput.NextInspectDate, InspectStatus: carInput.InspectStatus, GPS: carInput.GPS, Sunroof: carInput.Sunroof, LastServiceDate: carInput.LastServiceDate, ServiceCenter: carInput.ServiceCenter, UpcomingServiceDue: carInput.UpcomingServiceDue, ServiceNotes: carInput.ServiceNotes}
 
 	carAsBytes, err = json.Marshal(car)
 	if err != nil {
@@ -473,7 +478,7 @@ func (s *SmartContract) createCar(APIstub shim.ChaincodeStubInterface, args []st
 		Make:               args[1],
 		Model:              args[2],
 		Color:              args[3],
-		Owner:              args[4],
+		OwnerID:            args[4],
 		ProductionYear:     atoi(args[5]),
 		VehicleId:          args[6],
 		DoorNumber:         atoi(args[7]),
@@ -503,7 +508,7 @@ func (s *SmartContract) createCar(APIstub shim.ChaincodeStubInterface, args []st
 	APIstub.PutState(args[0], carAsBytes)
 
 	indexName := "owner~key"
-	colorNameIndexKey, err := APIstub.CreateCompositeKey(indexName, []string{car.Owner, args[0]})
+	colorNameIndexKey, err := APIstub.CreateCompositeKey(indexName, []string{car.OwnerID, args[0]})
 	if err != nil {
 		return shim.Error(err.Error())
 	}
@@ -659,7 +664,7 @@ func (s *SmartContract) changeCarOwner(APIstub shim.ChaincodeStubInterface, args
 	car := Car{}
 
 	json.Unmarshal(carAsBytes, &car)
-	car.Owner = args[1]
+	car.OwnerID = args[1]
 
 	carAsBytes, _ = json.Marshal(car)
 	APIstub.PutState(args[0], carAsBytes)
@@ -740,7 +745,7 @@ func (s *SmartContract) createPrivateCarImplicitForOrg1(APIstub shim.ChaincodeSt
 		Make:               args[1],
 		Model:              args[2],
 		Color:              args[3],
-		Owner:              args[4],
+		OwnerID:            args[4],
 		ProductionYear:     atoi(args[5]),
 		VehicleId:          args[6],
 		DoorNumber:         atoi(args[7]),
@@ -786,7 +791,7 @@ func (s *SmartContract) createPrivateCarImplicitForOrg2(APIstub shim.ChaincodeSt
 		Make:               args[1],
 		Model:              args[2],
 		Color:              args[3],
-		Owner:              args[4],
+		OwnerID:            args[4],
 		ProductionYear:     atoi(args[5]),
 		VehicleId:          args[6],
 		DoorNumber:         atoi(args[7]),
@@ -904,6 +909,101 @@ func (s *SmartContract) queryPrivateDataHash(APIstub shim.ChaincodeStubInterface
 
 // 	return shim.Success(nil)
 // }
+
+//---------------------------------------------------------------------
+//------------------The new codes added STARTS HERE--------------------
+//---------------------------------------------------------------------
+
+type User struct {
+	ID             string   `json:"id"`   // cid.GetID(APIstub)
+	Role           int      `json:"role"` // "1" individual , "2" insurance , "3" authority
+	Name           string   `json:"name"`
+	Surname        string   `json:"surname"`
+	Email          string   `json:"email"`
+	VehicleIDList  []string `json:"vehicleIdList,omitempty"`  // only individuals
+	CompanyID      string   `json:"companyId,omitempty"`      // only insurance firms
+	OrganisationID string   `json:"organisationId,omitempty"` // only authorities
+	Permissions    []string `json:"permissions,omitempty"`    // only authorities
+	CreatedAt      int64    `json:"createdAt"`
+}
+
+func (s *SmartContract) showCarDetailsIndiviuals(APIstub shim.ChaincodeStubInterface, args []string) sc.Response {
+	// 1. Role attribute’unu al
+	val, ok, err := cid.GetAttributeValue(APIstub, "role")
+	if err != nil {
+		return shim.Error("Attribute alınırken hata: " + err.Error())
+	}
+	if !ok {
+		return shim.Error("Role attribute bulunamadı")
+	}
+	if val != "1" {
+		return shim.Error("Yetkisiz: sadece bireysel kullanıcılar erişebilir")
+	}
+
+	// 2. ClientID’yi al
+	clientID, err := cid.GetID(APIstub)
+	if err != nil {
+		return shim.Error("ClientID alınamadı: " + err.Error())
+	}
+
+	// 3. Kendi User kaydını çek
+	userKey, err := APIstub.CreateCompositeKey("User", []string{clientID})
+	if err != nil {
+		return shim.Error("User anahtarı oluşturulamadı: " + err.Error())
+	}
+	userBytes, err := APIstub.GetState(userKey)
+	if err != nil {
+		return shim.Error("User verisi okunamadı: " + err.Error())
+	}
+	if userBytes == nil {
+		return shim.Error("User kaydı bulunamadı")
+	}
+
+	var user User
+	if err := json.Unmarshal(userBytes, &user); err != nil {
+		return shim.Error("User JSON parse hatası: " + err.Error())
+	}
+
+	// 4. VehicleIDList içindeki her aracı getir, sahibini kontrol et
+	var cars []Car
+	for _, vid := range user.VehicleIDList {
+		// Car key’i (eğer composite key kullanıyorsanız)
+		carKey, err := APIstub.CreateCompositeKey("Car", []string{vid})
+		if err != nil {
+			return shim.Error("Car anahtarı oluşturulamadı: " + err.Error())
+		}
+		carBytes, err := APIstub.GetState(carKey)
+		if err != nil {
+			return shim.Error("Car verisi okunamadı for ID " + vid + ": " + err.Error())
+		}
+		if carBytes == nil {
+			// Bulunamayan ID’leri atlamak isterseniz continue, yoksa hata da dönebilirsiniz
+			continue
+		}
+
+		var car Car
+		if err := json.Unmarshal(carBytes, &car); err != nil {
+			return shim.Error("Car JSON parse hatası for ID " + vid + ": " + err.Error())
+		}
+		// Sahibin gerçekten bu kullanıcı olduğundan emin ol
+		if car.OwnerID != clientID {
+			return shim.Error(fmt.Sprintf("Yetkisiz: Car %s size ait değil", vid))
+		}
+
+		cars = append(cars, car)
+	}
+
+	// 5. Sonuçları JSON olarak dön
+	resultBytes, err := json.Marshal(cars)
+	if err != nil {
+		return shim.Error("Sonuç JSON serialize edilemedi: " + err.Error())
+	}
+	return shim.Success(resultBytes)
+}
+
+//---------------------------------------------------------------------
+//------------------The new codes added ENDS HERE----------------------
+//---------------------------------------------------------------------
 
 // The main function is only relevant in unit test mode. Only included here for completeness.
 func main() {
