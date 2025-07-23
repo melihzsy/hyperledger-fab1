@@ -354,6 +354,68 @@ chaincodeQuery() {
 
 # Run this function if you add any new dependency in chaincode
 
+createPublicCar(){
+    setGlobalsForPeer0Org1
+
+    peer chaincode invoke -o localhost:7050 \
+        --ordererTLSHostnameOverride orderer.example.com \
+        --tls $CORE_PEER_TLS_ENABLED \
+        --cafile $ORDERER_CA \
+        -C $CHANNEL_NAME -n ${CC_NAME}  \
+        --peerAddresses localhost:7051 \
+        --tlsRootCertFiles $PEER0_ORG1_CA \
+        --peerAddresses localhost:9051 --tlsRootCertFiles $PEER0_ORG2_CA   \
+        -c '{"function": "createCar","Args":["Car-ABCDEEE", "Audi", "R8", "Red", "Pavan"]}'
+}
+
+createPrivateCar(){
+    setGlobalsForPeer0Org1
+
+    export CAR=$(echo -n '{
+    "key":"1111",
+    "make":"Tesla",
+    "model":"Tesla A1",
+    "color":"White",
+    "owner":"pavan",
+    "production_year":2022,
+    "vehicle_id":"CAR11",
+    "door_number":4,
+    "body_type":"Sedan",
+    "fuel_type":"Electric",
+    "engine_capacity":0,
+    "transmission":"Automatic",
+    "license_plate":"TESLA123",
+    "registration_date":"2022-01-01",
+    "policy_number":"2001",
+    "provider":"Tesla Insurance",
+    "coverage_type":"Comprehensive",
+    "start_date":"2022-01-01",
+    "end_date":"2027-01-01",
+    "last_inspection_date":"2022-12-01",
+    "next_inspection_date":"2023-12-01",
+    "inspection_status":"Pass",
+    "gps":true,
+    "sunroof":true,
+    "last_service_date":"2023-01-01",
+    "service_center":"Tesla Service",
+    "upcoming_service_due":"2024-01-01",
+    "service_notes":"Battery inspection done.",
+    "price":"10000",
+    "address":"123 Electric Ave",
+    "contact_number":"555-1234",
+    "email":"owner@example.com"
+    }' | base64 | tr -d \\n)
+    peer chaincode invoke -o localhost:7050 \
+        --ordererTLSHostnameOverride orderer.example.com \
+        --tls $CORE_PEER_TLS_ENABLED \
+        --cafile $ORDERER_CA \
+        -C $CHANNEL_NAME -n ${CC_NAME} \
+        --peerAddresses localhost:7051 --tlsRootCertFiles $PEER0_ORG1_CA \
+        --peerAddresses localhost:9051 --tlsRootCertFiles $PEER0_ORG2_CA \
+        -c '{"function": "createPrivateCar", "Args":[]}' \
+        --transient "{\"car\":\"$CAR\"}"
+}
+
 presetup
 
 packageChaincode
